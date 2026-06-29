@@ -3,858 +3,1258 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{{PAGE_TITLE}}</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<title>Hina Khan — AI-First Product Designer</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
 <style>
+/* ═══════════════════════════════════════
+   TOKENS
+═══════════════════════════════════════ */
 :root {
-  --color-primary:   #f9674e;
-  --color-secondary: #7a80f6;
-  --color-gray-text: #4f4f4f;
-  --color-bg-light:  #f7f7f7;
-  --color-bg-warm:   #f0ece6;
-  --color-dark-bg:   #1d1d1d;
-  --grad:            linear-gradient(105deg, #f9674e 4%, #7a80f6 101%);
-  --font:            'Poppins', sans-serif;
+  --purple:   #b8a9f8;
+  --purple-deep: #7c6ff7;
+  --pink:     #ff3eb5;
+  --yellow:   #f7e24b;
+  --green:    #b8f763;
+  --black:    #0d0d0d;
+  --white:    #ffffff;
+  --off-white:#f7f5ff;
+  --border:   3px solid var(--black);
+  --shadow:   5px 5px 0px var(--black);
+  --shadow-lg:8px 8px 0px var(--black);
+  --radius:   16px;
+  --r-pill:   999px;
 }
+
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
-body { font-family: var(--font); background: var(--color-bg-light); color: var(--color-gray-text); overflow-x: hidden; }
 
-/* UTILITY */
-.grad-text { background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-.orange-text { color: var(--color-primary); }
-
-/* SHARED */
-.pill-btn {
-  display: inline-flex; align-items: center; gap: 16px;
-  background: var(--grad); color: white;
-  padding: 8px 8px 8px 18px; border-radius: 40px;
-  font-size: 16px; font-weight: 400; text-decoration: none;
-  width: fit-content; border: none; cursor: pointer; font-family: var(--font);
-  transition: opacity 0.2s, transform 0.2s;
+body {
+  font-family: 'Space Grotesk', sans-serif;
+  background: var(--off-white);
+  color: var(--black);
+  overflow-x: hidden;
+  cursor: none;
 }
-.pill-btn:hover { opacity: 0.9; transform: translateY(-1px); }
-.icon-circle {
-  width: 28px; height: 28px; background: rgba(255,255,255,0.25);
-  border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-}
-.icon-circle svg { width: 14px; height: 14px; }
-.section-wrap { max-width: 1440px; margin: 0 auto; padding: 82px 48px; }
-.section-h2 { font-size: clamp(32px,3.3vw,48px); font-weight: 300; color: var(--color-gray-text); letter-spacing: -3px; line-height: normal; margin-bottom: 12px; }
-.section-sub { font-size: clamp(16px,1.7vw,24px); font-weight: 300; color: var(--color-gray-text); line-height: normal; }
 
-/* NAV */
+/* ═══════════════════════════════════════
+   CUSTOM CURSOR
+═══════════════════════════════════════ */
+#cur {
+  position: fixed;
+  width: 14px; height: 14px;
+  background: var(--pink);
+  border: 2.5px solid var(--black);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%,-50%);
+  transition: width .12s, height .12s, background .2s;
+}
+#cur.hover {
+  width: 44px; height: 44px;
+  background: var(--yellow);
+}
+#cur-ring {
+  position: fixed;
+  width: 36px; height: 36px;
+  border: 2.5px solid var(--black);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99998;
+  transform: translate(-50%,-50%);
+  transition: transform .1s linear, width .2s, height .2s;
+  opacity: .5;
+}
+
+/* ═══════════════════════════════════════
+   DECO FLOATERS (flowers, butterflies, eyes)
+═══════════════════════════════════════ */
+.deco {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  animation: floatDeco 6s ease-in-out infinite alternate;
+  z-index: 3;
+}
+.deco.d2 { animation-delay: -2s; }
+.deco.d3 { animation-delay: -4s; }
+.deco.d4 { animation-delay: -1.5s; }
+@keyframes floatDeco {
+  0%   { transform: translateY(0px) rotate(0deg); }
+  100% { transform: translateY(-16px) rotate(8deg); }
+}
+
+/* ═══════════════════════════════════════
+   NAV
+═══════════════════════════════════════ */
 nav {
-  position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
-  z-index: 100; width: calc(100% - 80px); max-width: 1360px;
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
   display: flex; align-items: center; justify-content: space-between;
-  padding: 12px 16px 12px 32px; border-radius: 100px;
-  background: rgba(255,255,255,0.08); backdrop-filter: blur(20px);
-  border: 1px solid rgba(255,255,255,0.12); transition: background 0.3s, border-color 0.3s;
+  padding: 16px 48px;
+  background: var(--off-white);
+  border-bottom: var(--border);
 }
-nav.scrolled { background: rgba(30,30,30,0.92); border-color: rgba(255,255,255,0.08); }
-.nav-left { display: flex; align-items: center; gap: 16px; }
-.nav-logo-text { font-size: 26px; font-weight: 600; color: white; letter-spacing: -0.5px; }
-.nav-logo-text span { color: var(--color-primary); }
-.nav-links { display: flex; gap: 4px; list-style: none; }
-.nav-links a { color: rgba(255,255,255,0.9); text-decoration: none; font-size: 16px; font-weight: 400; padding: 10px 12px; border-radius: 10px; transition: background 0.2s; }
-.nav-links a:hover { background: rgba(255,255,255,0.1); }
-.nav-actions { display: flex; gap: 12px; align-items: center; }
-.nav-login { color: white; font-size: 16px; font-weight: 500; padding: 10px 24px; text-decoration: none; }
-.btn-demo {
-  background: var(--grad); color: white; border: none; font-family: var(--font);
-  font-size: 14px; font-weight: 400; cursor: pointer; padding: 8px 8px 8px 14px;
-  border-radius: 40px; display: inline-flex; align-items: center; gap: 10px;
-  text-decoration: none; height: 44px; white-space: nowrap;
+.nav-logo {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.2rem; font-weight: 800;
+  text-decoration: none; color: var(--black);
+  letter-spacing: -0.5px;
+}
+.nav-links { display: flex; gap: 6px; list-style: none; }
+.nav-links a {
+  text-decoration: none;
+  background: var(--white);
+  border: var(--border);
+  border-radius: var(--r-pill);
+  padding: 7px 18px;
+  font-size: .85rem; font-weight: 600; color: var(--black);
+  transition: background .15s, transform .15s, box-shadow .15s;
+  box-shadow: 3px 3px 0 var(--black);
+}
+.nav-links a:hover, .nav-links a.active {
+  background: var(--yellow);
+  transform: translate(-2px,-2px);
+  box-shadow: 5px 5px 0 var(--black);
 }
 
-/* HERO */
-#hero-clip-svg { position: absolute; width: 0; height: 0; overflow: hidden; }
-#hero-outer { position: relative; background: var(--color-bg-light); }
-#hero { position: relative; width: 100%; aspect-ratio: 1404/743; max-height: 743px; clip-path: url(#hero-shape); overflow: hidden; z-index: 1; }
-.hero-bg { position: absolute; inset: 0; background-size: cover; background-position: center; background-color: #1a1810; width: 100%; height: 100%; }
-.hero-overlay { position: absolute; inset: 0; z-index: 1; background: linear-gradient(96deg,rgba(0,0,0,0.58) 16%,rgba(0,0,0,0.04) 65%); }
-.hero-inner { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 4.2% 15%; }
-.hero-text { display: flex; flex-direction: column; gap: 16px; margin-bottom: 27px; }
-.hero-h1 { font-size: clamp(40px,4.7vw,68px); font-weight: 300; color: white; letter-spacing: -3.4px; line-height: 1.24; max-width: 54%; }
-.hero-sub { font-size: 16px; font-weight: 500; color: white; line-height: 28px; max-width: 47%; }
+/* ═══════════════════════════════════════
+   MARQUEE TICKER
+═══════════════════════════════════════ */
+.marquee-wrap {
+  overflow: hidden;
+  background: var(--pink);
+  border-top: var(--border);
+  border-bottom: var(--border);
+  padding: 10px 0;
+  white-space: nowrap;
+}
+.marquee-track {
+  display: inline-flex;
+  animation: marquee 18s linear infinite;
+}
+.marquee-track span {
+  font-family: 'Syne', sans-serif;
+  font-size: 1rem; font-weight: 700;
+  color: var(--white);
+  padding: 0 32px;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+}
+.marquee-track .dot { color: var(--yellow); }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
-/* TICKER */
-.ticker-wrap { position: relative; margin-top: -14.27%; height: 106px; overflow: hidden; display: flex; align-items: center; padding-left: 24%; z-index: 0; }
-.ticker-track { display: flex; gap: 80px; align-items: center; padding: 0 24px; animation: ticker-scroll 30s linear infinite; width: max-content; }
-.ticker-track:hover { animation-play-state: paused; }
-@keyframes ticker-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-.ticker-logo { flex-shrink: 0; height: 50px; width: auto; object-fit: contain; filter: grayscale(1) opacity(0.5); transition: filter 0.25s; }
-.ticker-logo:hover { filter: grayscale(0) opacity(1); }
+/* ═══════════════════════════════════════
+   HERO
+═══════════════════════════════════════ */
+#hero {
+  min-height: 100vh;
+  padding: 100px 48px 0;
+  background: var(--purple);
+  border-bottom: var(--border);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
 
-/* USP GRID */
-#why { background: var(--color-bg-light); }
-.usp-grid { display: grid; grid-template-columns: minmax(0,447fr) minmax(0,440fr) minmax(0,440fr); gap: 12px; margin-top: 48px; }
-.usp-col { display: flex; flex-direction: column; gap: 12px; }
-.usp-card { position: relative; border-radius: 30px; overflow: hidden; cursor: pointer; }
-.usp-card-tall { height: 512px; }
-.usp-card-half { flex: 1; height: 250px; }
-.usp-bg { position: absolute; inset: 0; background-size: cover; background-position: center; transition: transform 0.6s cubic-bezier(0.4,0,0.2,1); }
-.usp-card:hover .usp-bg { transform: scale(1.06); }
-.usp-grad { position: absolute; inset: 0; border-radius: 30px; pointer-events: none; z-index: 1; transition: opacity 0.5s ease; }
-.usp-grad-default { opacity: 1; }
-.usp-grad-hover { opacity: 0; }
-.usp-card:hover .usp-grad-hover { opacity: 1; }
-.usp-card:hover .usp-grad-default { opacity: 0; }
-.usp-label { position: absolute; left: 24px; right: 24px; font-size: 24px; font-weight: 300; color: white; letter-spacing: -1.2px; z-index: 3; line-height: 1.3; transition: top 0.45s cubic-bezier(0.4,0,0.2,1); }
-.usp-label b { font-weight: 500; }
-.usp-label .accent { color: var(--color-primary); font-weight: 400; }
-.usp-desc { position: absolute; left: 24px; right: 24px; font-size: 14px; font-weight: 300; color: rgba(255,255,255,0.88); line-height: 1.65; z-index: 3; opacity: 0; transform: translateY(6px); transition: opacity 0.38s ease 0.1s, transform 0.38s ease 0.1s; pointer-events: none; }
-.usp-card:hover .usp-desc { opacity: 1; transform: translateY(0); }
-.usp-popup { position: absolute; top: 24px; left: 50%; transform: translateX(-50%) translateX(-30px) translateY(-6px); z-index: 4; display: flex; align-items: center; background: rgba(255,255,255,0.12); backdrop-filter: blur(8px); border-radius: 14px; overflow: hidden; width: 172px; height: 52px; opacity: 0; transition: opacity 0.35s ease 0.05s, transform 0.35s ease 0.05s; }
-.usp-card:hover .usp-popup { opacity: 1; transform: translateX(-50%) translateX(-30px) translateY(0); }
-.usp-popup-bar { width: 18px; height: 100%; background: rgba(255,109,47,0.45); flex-shrink: 0; }
-.usp-popup-label { padding: 0 14px; font-size: 14px; font-weight: 300; color: rgba(255,255,255,0.9); white-space: nowrap; }
-.usp-badge { position: absolute; bottom: 10px; right: 14px; background: rgba(212,55,55,0.25); border: 0.5px solid rgba(201,59,59,0.15); border-radius: 10px; padding: 3px 10px; font-size: 10.5px; font-weight: 500; color: white; opacity: 0; transform: translateY(4px); transition: opacity 0.3s ease 0.18s, transform 0.3s ease 0.18s; z-index: 5; }
-.usp-card:hover .usp-badge { opacity: 1; transform: translateY(0); }
+.hero-top {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  position: relative; z-index: 2;
+}
 
-/* HOW IT WORKS */
-#how { background: var(--color-bg-light); padding-bottom: 0; }
-.video-wrap { width: 100%; aspect-ratio: 16/6; border-radius: 24px; overflow: hidden; position: relative; background-color: #1a1810; background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; margin-top: 32px; cursor: pointer; }
-.video-wrap::before { content: ''; position: absolute; inset: 0; background: linear-gradient(96deg,rgba(0,0,0,0.35) 17%,rgba(0,0,0,0) 64%); }
-.play-btn { position: relative; z-index: 1; width: 64px; height: 64px; border-radius: 50%; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); display: flex; align-items: center; justify-content: center; cursor: pointer; backdrop-filter: blur(8px); transition: background 0.2s, transform 0.2s; }
-.play-btn:hover { background: rgba(255,255,255,0.25); transform: scale(1.06); }
-.play-btn svg { width: 22px; height: 22px; fill: white; margin-left: 4px; }
-.steps-grid { display: grid; grid-template-columns: repeat(5,1fr); border-top: 1px solid rgba(0,0,0,0.08); }
-.step { padding: 28px 24px; border-right: 1px solid rgba(0,0,0,0.08); }
-.step:first-child { padding-left: 0; }
-.step:last-child { border-right: none; }
-.step-num { font-size: 14px; font-weight: 300; color: rgba(0,0,0,0.22); margin-bottom: 12px; }
-.step-title { font-size: 15px; font-weight: 500; color: var(--color-gray-text); margin-bottom: 6px; }
-.step-desc { font-size: 12.5px; font-weight: 300; color: rgba(79,79,79,0.6); line-height: 1.7; }
+.hero-eyebrow {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 14px;
+}
+.hero-eyebrow .tag {
+  background: var(--white);
+  border: var(--border);
+  border-radius: var(--r-pill);
+  padding: 5px 14px;
+  font-size: .8rem; font-weight: 700;
+  box-shadow: var(--shadow);
+}
 
-/* HARDWARE */
-.hw-section { background: var(--color-bg-light); padding: 82px 0 82px 48px; }
-.hw-head { padding-right: 48px; margin-bottom: 48px; }
-.hw-scroll { overflow-x: auto; scrollbar-width: none; padding-bottom: 16px; }
-.hw-scroll::-webkit-scrollbar { display: none; }
-.hw-track { display: flex; gap: 0; width: max-content; }
-.hw-card { width: 360px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; }
-.hw-img-wrap { height: 300px; flex-shrink: 0; display: flex; align-items: flex-end; justify-content: center; width: 100%; }
-.hw-img-wrap img { object-fit: contain; display: block; max-height: 100%; }
-.hw-info { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 24px 20px 0; }
-.hw-name { font-size: 24px; font-weight: 400; color: var(--color-gray-text); text-align: center; letter-spacing: -1.68px; }
-.hw-desc { font-size: 14px; font-weight: 300; color: var(--color-gray-text); text-align: center; line-height: 1.857; max-width: 320px; }
-.hw-chips { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; max-width: 320px; }
-.hw-chips .hw-chip:nth-child(3) { grid-column: 1/-1; justify-self: center; width: auto; }
-.hw-chip { background: white; border-radius: 100px; padding: 0 18px; height: 45px; display: inline-flex; align-items: center; justify-content: center; gap: 4px; font-family: var(--font); color: var(--color-gray-text); white-space: nowrap; width: 100%; }
-.chip-val { font-size: 14px; font-weight: 500; }
-.chip-lbl { font-size: 12px; font-weight: 300; text-transform: capitalize; }
+.hero-h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(3.5rem, 9vw, 8rem);
+  font-weight: 800;
+  line-height: .95;
+  letter-spacing: -3px;
+  color: var(--black);
+  position: relative;
+}
+.hero-h1 .inline-pill {
+  display: inline-flex; align-items: center;
+  background: var(--white);
+  border: var(--border);
+  border-radius: var(--r-pill);
+  padding: 4px 22px 4px 8px;
+  gap: 8px;
+  box-shadow: var(--shadow);
+  vertical-align: middle;
+  font-size: clamp(2rem, 5vw, 5rem);
+  transform: rotate(-2deg);
+  position: relative; top: -4px;
+}
+.inline-pill-dot {
+  width: clamp(24px,3.5vw,44px); height: clamp(24px,3.5vw,44px);
+  background: var(--purple-deep);
+  border: 2.5px solid var(--black);
+  border-radius: 50%;
+}
 
-/* PRICING */
-#pricing-a { background: var(--color-bg-warm); padding: 96px 80px; position: relative; overflow: hidden; }
-#pricing-a::before { content: ''; position: absolute; top: -200px; right: -200px; width: 600px; height: 600px; background: radial-gradient(circle,rgba(249,103,78,0.08) 0%,transparent 70%); pointer-events: none; }
-.pa-label { font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--color-primary); margin-bottom: 20px; }
-.pa-head { font-size: 56px; font-weight: 300; color: var(--color-gray-text); letter-spacing: -2px; line-height: 1.05; margin-bottom: 12px; max-width: 600px; }
-.pa-head b { font-weight: 600; color: var(--color-primary); }
-.pa-sub { font-size: 18px; font-weight: 300; color: rgba(79,79,79,0.7); margin-bottom: 64px; }
-.pa-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 900px; }
-.pa-card { background: white; border-radius: 24px; padding: 36px; border: 1px solid rgba(0,0,0,0.06); transition: transform 0.3s, box-shadow 0.3s; display: flex; flex-direction: column; }
-.pa-card:hover { transform: translateY(-4px); box-shadow: 0 24px 60px rgba(0,0,0,0.1); }
-.pa-card-featured { background: var(--color-dark-bg); border-color: transparent; }
-.pa-plan { font-size: 13px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--color-primary); margin-bottom: 24px; }
-.pa-price-wrap { display: flex; align-items: baseline; gap: 4px; margin-bottom: 6px; }
-.pa-price-big { font-size: 72px; font-weight: 300; color: var(--color-gray-text); letter-spacing: -3px; line-height: 1; }
-.pa-card-featured .pa-price-big { color: white; }
-.pa-price-period { font-size: 16px; font-weight: 300; color: rgba(79,79,79,0.5); }
-.pa-card-featured .pa-price-period { color: rgba(255,255,255,0.5); }
-.pa-tagline { font-size: 13px; color: rgba(79,79,79,0.5); margin-bottom: 28px; }
-.pa-card-featured .pa-tagline { color: rgba(255,255,255,0.4); }
-.pa-divider { border: none; border-top: 1px solid rgba(0,0,0,0.08); margin-bottom: 24px; }
-.pa-card-featured .pa-divider { border-color: rgba(255,255,255,0.1); }
-.pa-list { list-style: none; display: flex; flex-direction: column; gap: 14px; margin-bottom: 32px; flex: 1; }
-.pa-list li { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; color: var(--color-gray-text); line-height: 1.5; }
-.pa-card-featured .pa-list li { color: rgba(255,255,255,0.8); }
-.pa-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--color-primary); flex-shrink: 0; margin-top: 5px; }
-.pa-cta { width: 100%; height: 52px; border-radius: 14px; border: none; font-family: var(--font); font-size: 15px; font-weight: 500; cursor: pointer; background: var(--color-primary); color: white; transition: opacity 0.2s; margin-top: auto; }
-.pa-cta:hover { opacity: 0.9; }
-.pa-card-featured .pa-cta { background: white; color: var(--color-dark-bg); }
-.pa-includes { grid-column: 1/-1; background: white; border-radius: 24px; padding: 32px 36px; border: 1px solid rgba(0,0,0,0.06); display: flex; align-items: center; gap: 48px; flex-wrap: wrap; }
-.pa-includes-label { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; color: var(--color-primary); white-space: nowrap; }
-.pa-includes-items { display: flex; flex-wrap: wrap; gap: 12px 32px; flex: 1; }
-.pa-includes-item { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 300; color: var(--color-gray-text); }
-.pa-check { width: 16px; height: 16px; border-radius: 50%; background: rgba(249,103,78,0.12); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-.pa-check svg { width: 8px; height: 8px; }
+.hero-sub-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+  margin-top: 28px;
+  flex-wrap: wrap;
+}
+.hero-desc {
+  max-width: 480px;
+  font-size: 1rem; font-weight: 500; line-height: 1.65;
+  color: #2a2a2a;
+}
+.hero-meta {
+  display: flex; gap: 32px;
+  font-size: .82rem; font-weight: 600; color: #333;
+  border-top: 2px solid var(--black);
+  padding-top: 12px;
+  flex-wrap: wrap;
+}
+.hero-meta-item { display: flex; flex-direction: column; gap: 2px; }
+.hero-meta-item strong { font-size: .7rem; text-transform: uppercase; letter-spacing: 1px; color: #888; }
 
-/* FAQ */
-#faq-a { background: var(--color-bg-light); padding: 96px 80px; }
-.fa-wrap { display: grid; grid-template-columns: 380px 1fr; gap: 80px; align-items: start; }
-.fa-left { position: sticky; top: 40px; }
-.fa-heading { font-size: 52px; font-weight: 300; color: var(--color-gray-text); letter-spacing: -2px; line-height: 1.1; margin-bottom: 20px; }
-.fa-heading em { font-style: normal; color: var(--color-primary); }
-.fa-sub { font-size: 16px; font-weight: 300; color: rgba(79,79,79,0.65); line-height: 1.7; margin-bottom: 32px; }
-.fa-item { border-bottom: 1px solid rgba(79,79,79,0.1); }
-.fa-btn { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 22px 0; background: none; border: none; font-family: var(--font); font-size: 16px; font-weight: 400; color: var(--color-gray-text); cursor: pointer; text-align: left; gap: 20px; transition: color 0.2s; }
-.fa-btn:hover { color: var(--color-primary); }
-.fa-icon { width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid rgba(79,79,79,0.2); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 18px; color: var(--color-gray-text); transition: all 0.3s; background: white; }
-.fa-item.open .fa-icon { background: rgba(249,103,78,0.1); border-color: var(--color-primary); color: var(--color-primary); transform: rotate(45deg); }
-.fa-answer { max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.3s; font-size: 14px; font-weight: 300; color: rgba(79,79,79,0.7); line-height: 1.8; }
-.fa-item.open .fa-answer { max-height: 200px; padding-bottom: 22px; }
+.hero-bottom-bar {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  border-top: var(--border);
+  padding: 18px 0;
+  margin-top: 40px;
+  position: relative; z-index: 2;
+}
+.scroll-hint {
+  font-size: .82rem; font-weight: 700; color: var(--black);
+  display: flex; align-items: center; gap: 8px;
+}
+.scroll-arrow {
+  width: 36px; height: 36px;
+  border: var(--border);
+  border-radius: 50%;
+  background: var(--yellow);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+  animation: bounce 1.6s ease-in-out infinite;
+  box-shadow: var(--shadow);
+}
+@keyframes bounce { 0%,100%{transform:translateY(0);}50%{transform:translateY(-7px);} }
+.avail-badge {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--green);
+  border: var(--border);
+  border-radius: var(--r-pill);
+  padding: 8px 18px;
+  font-size: .85rem; font-weight: 700;
+  box-shadow: var(--shadow);
+}
+.avail-dot {
+  width: 10px; height: 10px;
+  background: var(--black); border-radius: 50%;
+  animation: pulse 1.4s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100%{transform:scale(1);}50%{transform:scale(1.5);} }
 
-/* CTA + FOOTER */
-#cta-footer { background: var(--color-dark-bg); padding: 48px 48px 0; }
-.cta-box { border-radius: 28px; overflow: hidden; position: relative; display: flex; align-items: flex-end; padding: 48px 56px; min-height: 280px; }
-.cta-bg { position: absolute; inset: 0; background-size: cover; background-position: center; background-color: #1a2018; }
-.cta-overlay { position: absolute; inset: 0; background: linear-gradient(96deg,rgba(0,0,0,0.55) 17%,rgba(0,0,0,0.05) 64%); }
-.cta-content { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 12px; }
-.cta-h2 { font-size: 40px; font-weight: 400; color: white; letter-spacing: -0.5px; line-height: 1.2; }
-.cta-p { font-size: 14px; color: rgba(255,255,255,0.75); line-height: 1.6; max-width: 420px; }
-.footer-top { display: flex; align-items: flex-start; justify-content: space-between; padding: 48px 8px 32px; }
-.f-brand { display: flex; flex-direction: column; gap: 14px; max-width: 260px; }
-.f-logo-text { font-size: 32px; font-weight: 700; color: white; letter-spacing: -1px; }
-.f-logo-text span { color: var(--color-primary); }
-.f-contact { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.6; }
-.f-contact a { color: rgba(255,255,255,0.55); text-decoration: none; }
-.f-socials { display: flex; gap: 8px; margin-top: 4px; }
-.f-social { width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; text-decoration: none; transition: border-color 0.2s, background 0.2s; }
-.f-social:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.4); }
-.f-social svg { width: 13px; height: 13px; fill: rgba(255,255,255,0.7); }
-.f-links { display: flex; gap: 64px; }
-.f-col-title { font-size: 13px; font-weight: 600; color: white; margin-bottom: 16px; }
-.f-col-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
-.f-col-list a { font-size: 13px; color: rgba(255,255,255,0.55); text-decoration: none; transition: color 0.2s; }
-.f-col-list a:hover { color: white; }
-.f-copy { text-align: center; font-size: 12px; color: rgba(255,255,255,0.35); padding: 20px 8px 32px; border-top: 1px solid rgba(255,255,255,0.07); }
+/* ═══════════════════════════════════════
+   ABOUT
+═══════════════════════════════════════ */
+#about {
+  padding: 80px 48px;
+  background: var(--yellow);
+  border-bottom: var(--border);
+  position: relative;
+  overflow: hidden;
+}
+.about-label {
+  display: inline-block;
+  background: var(--pink);
+  color: var(--white);
+  border: var(--border);
+  border-radius: var(--r-pill);
+  padding: 5px 16px;
+  font-size: .8rem; font-weight: 700;
+  box-shadow: var(--shadow);
+  text-transform: uppercase; letter-spacing: 1px;
+  margin-bottom: 32px;
+}
+.about-text {
+  max-width: 820px;
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(1.4rem, 2.8vw, 2.1rem);
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--black);
+}
+.about-text em { font-style: normal; color: var(--pink); }
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 48px;
+}
+.about-card {
+  background: var(--white);
+  border: var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: var(--shadow-lg);
+  transition: transform .2s, box-shadow .2s;
+}
+.about-card:hover {
+  transform: translate(-4px,-4px);
+  box-shadow: 12px 12px 0 var(--black);
+}
+.about-card h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.2rem; font-weight: 800;
+  margin-bottom: 10px;
+}
+.about-card p { font-size: .95rem; line-height: 1.6; color: #444; }
+.about-card .num {
+  font-family: 'Syne', sans-serif;
+  font-size: 3.5rem; font-weight: 800;
+  color: var(--purple-deep);
+  line-height: 1;
+  margin-bottom: 4px;
+}
 
-/* ANIMATIONS */
-.reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.6s ease, transform 0.6s ease; }
-.reveal.visible { opacity: 1; transform: none; }
-.d1 { transition-delay: 0.1s; } .d2 { transition-delay: 0.2s; } .d3 { transition-delay: 0.3s; } .d4 { transition-delay: 0.4s; }
+/* ═══════════════════════════════════════
+   LOOKING FOR (typing section)
+═══════════════════════════════════════ */
+#looking {
+  padding: 80px 48px;
+  background: var(--purple);
+  border-bottom: var(--border);
+  position: relative;
+  overflow: hidden;
+}
+.looking-label {
+  font-size: .8rem; font-weight: 700; color: #555;
+  text-transform: uppercase; letter-spacing: 2px;
+  margin-bottom: 24px;
+}
+.looking-heading {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  font-weight: 700; color: #444;
+  margin-bottom: 10px;
+}
+.type-line {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(3rem, 7vw, 6rem);
+  font-weight: 800;
+  line-height: 1.05;
+  color: var(--pink);
+  letter-spacing: -2px;
+  min-height: 1.2em;
+}
+.type-cursor {
+  display: inline-block;
+  width: 4px; height: .85em;
+  background: var(--black);
+  margin-left: 4px;
+  vertical-align: middle;
+  animation: blink .8s step-end infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
 
-/* RESPONSIVE */
+.looking-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  margin-top: 60px;
+  align-items: start;
+}
+.skills-list {
+  display: flex; flex-direction: column; gap: 14px;
+}
+.skill-pill {
+  display: flex; align-items: center; gap: 14px;
+  background: var(--white);
+  border: var(--border);
+  border-radius: var(--r-pill);
+  padding: 12px 20px;
+  box-shadow: var(--shadow);
+  transition: transform .2s, box-shadow .2s, background .2s;
+  cursor: default;
+}
+.skill-pill:hover {
+  transform: translateX(8px);
+  box-shadow: 8px 5px 0 var(--black);
+  background: var(--green);
+}
+.skill-pill-icon {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  border: 2.5px solid var(--black);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem; flex-shrink: 0;
+  background: var(--yellow);
+}
+.skill-pill-text { font-weight: 700; font-size: 1rem; }
+.skill-pill-bar {
+  margin-left: auto;
+  display: flex; gap: 4px;
+}
+.skill-pip {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--black);
+}
+.skill-pip.filled { background: var(--black); }
+
+.looking-mini-card {
+  background: var(--white);
+  border: var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  overflow: hidden;
+}
+.looking-mini-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 6px;
+  background: repeating-linear-gradient(90deg, var(--pink) 0 24px, var(--yellow) 24px 48px, var(--purple) 48px 72px);
+}
+.lmc-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.4rem; font-weight: 800;
+  margin: 12px 0 8px;
+}
+.lmc-sub { font-size: .9rem; color: #666; line-height: 1.5; margin-bottom: 20px; }
+.tools-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.tool-tag {
+  background: var(--off-white);
+  border: 2px solid var(--black);
+  border-radius: var(--r-pill);
+  padding: 5px 14px;
+  font-size: .8rem; font-weight: 700;
+  box-shadow: 2px 2px 0 var(--black);
+  transition: background .15s, transform .15s;
+  cursor: default;
+}
+.tool-tag:hover { background: var(--purple); transform: translateY(-2px); }
+
+/* ═══════════════════════════════════════
+   PROJECTS
+═══════════════════════════════════════ */
+#projects {
+  padding: 80px 48px;
+  background: var(--off-white);
+  border-bottom: var(--border);
+}
+.section-header {
+  display: flex; align-items: baseline; justify-content: space-between;
+  margin-bottom: 48px; flex-wrap: wrap; gap: 12px;
+}
+.section-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-weight: 800; line-height: 1; letter-spacing: -1.5px;
+}
+.see-all {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--black); color: var(--white);
+  border: var(--border);
+  border-radius: var(--r-pill);
+  padding: 10px 22px;
+  text-decoration: none;
+  font-weight: 700; font-size: .9rem;
+  box-shadow: var(--shadow);
+  transition: transform .15s, box-shadow .15s, background .15s;
+}
+.see-all:hover {
+  background: var(--pink); color: var(--white);
+  transform: translate(-3px,-3px);
+  box-shadow: 8px 8px 0 var(--black);
+}
+
+.proj-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.proj-card {
+  background: var(--white);
+  border: var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  transition: transform .25s cubic-bezier(.34,1.56,.64,1), box-shadow .25s;
+  cursor: pointer;
+  position: relative;
+  group: true;
+}
+.proj-card:hover {
+  transform: translate(-5px,-5px) rotate(-1deg);
+  box-shadow: 13px 13px 0 var(--black);
+}
+.proj-thumb {
+  height: 200px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 4rem;
+  position: relative;
+  overflow: hidden;
+}
+.proj-thumb-overlay {
+  position: absolute; inset: 0;
+  background: rgba(0,0,0,0);
+  display: flex; align-items: center; justify-content: center;
+  transition: background .25s;
+}
+.proj-card:hover .proj-thumb-overlay { background: rgba(0,0,0,.45); }
+.proj-thumb-cta {
+  background: var(--yellow);
+  border: 2.5px solid var(--white);
+  border-radius: var(--r-pill);
+  padding: 8px 20px;
+  font-weight: 800; font-size: .9rem;
+  color: var(--black);
+  opacity: 0; transform: translateY(10px);
+  transition: opacity .2s, transform .2s;
+}
+.proj-card:hover .proj-thumb-cta { opacity: 1; transform: translateY(0); }
+.proj-body { padding: 20px 22px; }
+.proj-tags { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 10px; }
+.ptag {
+  border: 2px solid var(--black);
+  border-radius: var(--r-pill);
+  padding: 3px 11px;
+  font-size: .73rem; font-weight: 700;
+  box-shadow: 2px 2px 0 var(--black);
+}
+.proj-title-card {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.25rem; font-weight: 800;
+  margin-bottom: 6px;
+}
+.proj-desc-card { font-size: .88rem; line-height: 1.55; color: #555; }
+
+/* Featured card (spans 2 cols) */
+.proj-card.featured { grid-column: span 2; }
+.proj-card.featured .proj-thumb { height: 260px; }
+
+/* ═══════════════════════════════════════
+   PROCESS
+═══════════════════════════════════════ */
+#process {
+  padding: 80px 48px;
+  background: var(--black);
+  border-bottom: var(--border);
+  color: var(--white);
+}
+#process .section-title { color: var(--white); }
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 16px;
+  margin-top: 48px;
+}
+.process-card {
+  background: transparent;
+  border: 2.5px solid rgba(255,255,255,.25);
+  border-radius: var(--radius);
+  padding: 28px 22px;
+  transition: border-color .2s, background .2s, transform .2s;
+  cursor: default;
+  position: relative;
+  overflow: hidden;
+}
+.process-card::before {
+  content: attr(data-num);
+  position: absolute;
+  top: -18px; right: 16px;
+  font-family: 'Syne', sans-serif;
+  font-size: 5rem; font-weight: 800;
+  color: rgba(255,255,255,.06);
+  line-height: 1;
+  pointer-events: none;
+}
+.process-card:hover {
+  border-color: var(--yellow);
+  background: rgba(247,226,75,.06);
+  transform: translateY(-6px);
+}
+.process-icon {
+  width: 48px; height: 48px;
+  border-radius: 12px;
+  border: 2.5px solid rgba(255,255,255,.3);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem;
+  margin-bottom: 18px;
+  transition: border-color .2s, background .2s;
+}
+.process-card:hover .process-icon { border-color: var(--yellow); background: rgba(247,226,75,.12); }
+.process-card h3 { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 800; margin-bottom: 8px; color: var(--white); }
+.process-card p { font-size: .88rem; line-height: 1.6; color: rgba(255,255,255,.6); }
+
+/* ═══════════════════════════════════════
+   CONTACT
+═══════════════════════════════════════ */
+#contact {
+  padding: 80px 48px 100px;
+  background: var(--black);
+  position: relative;
+  overflow: hidden;
+}
+.contact-inner {
+  max-width: 900px; margin: 0 auto; text-align: center;
+}
+.contact-big {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(3rem, 8vw, 7rem);
+  font-weight: 800;
+  color: var(--white);
+  letter-spacing: -3px;
+  line-height: .95;
+  margin-bottom: 28px;
+}
+.contact-big span { color: var(--pink); }
+.contact-sub {
+  color: rgba(255,255,255,.65);
+  font-size: 1.05rem; line-height: 1.6;
+  max-width: 520px; margin: 0 auto 44px;
+}
+.contact-links {
+  display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;
+}
+.c-link {
+  display: inline-flex; align-items: center; gap: 9px;
+  text-decoration: none;
+  border: 2.5px solid rgba(255,255,255,.3);
+  border-radius: var(--r-pill);
+  padding: 13px 26px;
+  font-weight: 700; font-size: .95rem; color: var(--white);
+  transition: border-color .2s, background .2s, transform .2s, box-shadow .2s, color .2s;
+  box-shadow: 0 0 0 transparent;
+}
+.c-link:hover {
+  border-color: var(--pink);
+  background: var(--pink);
+  color: var(--white);
+  transform: translate(-3px,-3px);
+  box-shadow: 6px 6px 0 rgba(255,62,181,.35);
+}
+.c-link.email {
+  background: var(--pink);
+  border-color: var(--pink);
+  box-shadow: 5px 5px 0 rgba(255,62,181,.4);
+}
+
+/* footer */
+.footer-line {
+  margin-top: 72px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255,255,255,.12);
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: .82rem; color: rgba(255,255,255,.4); font-weight: 500;
+  flex-wrap: wrap; gap: 10px;
+}
+.footer-logo {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.1rem; font-weight: 800; color: var(--white);
+}
+
+/* ═══════════════════════════════════════
+   REVEAL
+═══════════════════════════════════════ */
+.reveal { opacity: 0; transform: translateY(36px); transition: opacity .65s ease, transform .65s ease; }
+.reveal.up { opacity: 1; transform: translateY(0); }
+.reveal.delay-1 { transition-delay: .1s; }
+.reveal.delay-2 { transition-delay: .2s; }
+.reveal.delay-3 { transition-delay: .3s; }
+.reveal.delay-4 { transition-delay: .4s; }
+
+/* ═══════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════ */
 @media (max-width: 900px) {
-  nav { width: calc(100% - 32px); top: 12px; }
+  nav { padding: 14px 20px; }
   .nav-links { display: none; }
-  #hero { max-height: 540px; }
-  .hero-inner { padding: 0 5% 18%; }
-  .hero-h1 { font-size: clamp(28px,6vw,48px); letter-spacing: -2px; max-width: 75%; }
-  .hero-sub { max-width: 75%; font-size: 14px; }
-  .ticker-wrap { height: 80px; margin-top: -10.77%; padding-left: 8%; }
-  .ticker-logo { height: 36px; }
-  .section-wrap { padding: 60px 24px; }
-  .usp-grid { display: flex; flex-direction: column; }
-  .usp-card-tall { height: 300px; }
-  .usp-card-half { min-height: 220px; }
-  .steps-grid { grid-template-columns: 1fr; }
-  .step { border-right: none; border-bottom: 1px solid rgba(0,0,0,0.08); }
-  .step:last-child { border-bottom: none; }
-  .footer-top { flex-direction: column; gap: 40px; }
-  .f-links { flex-wrap: wrap; gap: 40px; }
-  #cta-footer { padding: 0 24px 40px; }
-  .hw-scroll { margin: 0 -24px; padding: 0 24px; }
-  .fa-wrap { grid-template-columns: 1fr; gap: 40px; }
-  #pricing-a { padding: 60px 24px; }
-  .pa-grid { grid-template-columns: 1fr; }
-  #faq-a { padding: 60px 24px; }
+  #hero, #about, #looking, #projects, #process, #contact { padding-left: 20px; padding-right: 20px; }
+  .hero-h1 { letter-spacing: -1.5px; }
+  .about-grid { grid-template-columns: 1fr; }
+  .looking-cols { grid-template-columns: 1fr; }
+  .proj-grid { grid-template-columns: 1fr; }
+  .proj-card.featured { grid-column: span 1; }
+  .process-grid { grid-template-columns: 1fr 1fr; }
+  .contact-big { letter-spacing: -2px; }
+}
+@media (max-width: 600px) {
+  .process-grid { grid-template-columns: 1fr; }
+  .hero-sub-row { flex-direction: column; align-items: flex-start; }
 }
 </style>
 </head>
 <body>
 
-<!-- ─────────────────────────────────────────────────────────────
-     HERO CLIP-PATH  (do not edit)
-───────────────────────────────────────────────────────────── -->
-<svg id="hero-clip-svg" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <clipPath id="hero-shape" clipPathUnits="objectBoundingBox">
-      <path d="M 0.017094 0 L 0.982906 0 Q 1 0 1 0.032301 L 1 0.857335 A 0.075499 0.142665 0 0 1 0.924501 1 L 0.017094 1 Q 0 1 0 0.967699 L 0 0.032301 Q 0 0 0.017094 0 Z"/>
-    </clipPath>
-  </defs>
-</svg>
+<!-- CURSOR -->
+<div id="cur"></div>
+<div id="cur-ring"></div>
 
-<!-- ─────────────────────────────────────────────────────────────
-     NAV
-───────────────────────────────────────────────────────────── -->
+<!-- ══════════════ NAV ══════════════ -->
 <nav id="nav">
-  <div class="nav-left">
-    <div class="nav-logo-text">{{NAV_LOGO}}</div>
-    <ul class="nav-links" id="nav-links">
-      <!-- Populated from JSON: nav.links -->
-    </ul>
-  </div>
-  <div class="nav-actions">
-    <a href="{{NAV_LOGIN_HREF}}" class="nav-login">{{NAV_LOGIN_LABEL}}</a>
-    <a href="{{NAV_DEMO_HREF}}" class="btn-demo">
-      {{NAV_DEMO_LABEL}}
-      <span class="icon-circle"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-    </a>
-  </div>
+  <a class="nav-logo" href="#hero">hina.design</a>
+  <ul class="nav-links">
+    <li><a href="#projects" class="active">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
 </nav>
 
-<!-- ─────────────────────────────────────────────────────────────
-     HERO + TICKER
-───────────────────────────────────────────────────────────── -->
-<div id="hero-outer">
+<!-- ══════════════ HERO ══════════════ -->
+<section id="hero">
 
-  <div class="ticker-wrap">
-    <div class="ticker-track" id="ticker-track">
-      <!-- Populated from JSON: ticker[] -->
+  <!-- Deco floaters -->
+  <svg class="deco" style="top:90px;right:120px;width:64px" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="#f7e24b" stroke="#0d0d0d" stroke-width="3"/><circle cx="32" cy="32" r="11" fill="#0d0d0d"/><circle cx="32" cy="16" r="8" fill="#ff3eb5" stroke="#0d0d0d" stroke-width="2.5"/><circle cx="32" cy="48" r="8" fill="#ff3eb5" stroke="#0d0d0d" stroke-width="2.5"/><circle cx="16" cy="32" r="8" fill="#ff3eb5" stroke="#0d0d0d" stroke-width="2.5"/><circle cx="48" cy="32" r="8" fill="#ff3eb5" stroke="#0d0d0d" stroke-width="2.5"/></svg>
+
+  <svg class="deco d2" style="bottom:140px;right:80px;width:52px" viewBox="0 0 52 52"><ellipse cx="26" cy="12" rx="12" ry="10" fill="#b8f763" stroke="#0d0d0d" stroke-width="2.5"/><ellipse cx="40" cy="26" rx="10" ry="12" fill="#b8f763" stroke="#0d0d0d" stroke-width="2.5"/><ellipse cx="26" cy="40" rx="12" ry="10" fill="#b8f763" stroke="#0d0d0d" stroke-width="2.5"/><ellipse cx="12" cy="26" rx="10" ry="12" fill="#b8f763" stroke="#0d0d0d" stroke-width="2.5"/><circle cx="26" cy="26" r="8" fill="#0d0d0d"/></svg>
+
+  <svg class="deco d3" style="top:160px;left:60px;width:44px" viewBox="0 0 44 44"><ellipse cx="22" cy="22" rx="20" ry="14" fill="white" stroke="#0d0d0d" stroke-width="3"/><ellipse cx="22" cy="22" rx="10" ry="10" fill="#7c6ff7" stroke="#0d0d0d" stroke-width="2"/><circle cx="22" cy="22" r="5" fill="#0d0d0d"/><circle cx="19" cy="19" r="2" fill="white"/></svg>
+
+  <svg class="deco d4" style="bottom:180px;left:100px;width:38px" viewBox="0 0 40 40"><path d="M20 2 L24 14 L38 14 L27 22 L31 36 L20 28 L9 36 L13 22 L2 14 L16 14 Z" fill="#ff3eb5" stroke="#0d0d0d" stroke-width="2.5"/></svg>
+
+  <div class="hero-top">
+    <div class="hero-eyebrow">
+      <div class="tag">✦ Role: AI-First Product Designer</div>
+      <div class="tag">Available now</div>
+    </div>
+
+    <h1 class="hero-h1">
+      Hi, I'm Hina!<br>
+      An <span class="inline-pill"><span class="inline-pill-dot"></span>AI-First</span> Designer.
+    </h1>
+
+    <div class="hero-sub-row">
+      <p class="hero-desc">AI-first Product Designer with hands-on fluency in Figma, Claude, and AI coding tools as a daily design practice. I translate design intent directly into working, production-ready interfaces — from prompt to shipped product, without static mockups.</p>
+      <div class="hero-meta">
+        <div class="hero-meta-item"><strong>Role</strong> Product Designer</div>
+        <div class="hero-meta-item"><strong>Since</strong> April 2023</div>
+        <div class="hero-meta-item"><strong>By</strong> Hina Khan Bangash</div>
+      </div>
     </div>
   </div>
 
-  <section id="hero">
-    <div class="hero-bg" id="hero-bg"></div><!-- src: hero.bgImage -->
-    <div class="hero-overlay"></div>
-    <div class="hero-inner">
-      <div class="hero-text">
-        <h1 class="hero-h1">{{HERO_HEADING}}</h1>
-        <p  class="hero-sub">{{HERO_SUBTEXT}}</p>
-      </div>
-      <a href="{{HERO_CTA_HREF}}" class="pill-btn">
-        {{HERO_CTA_LABEL}}
-        <span class="icon-circle"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      </a>
+  <div class="hero-bottom-bar">
+    <div class="scroll-hint">
+      <div class="scroll-arrow">↓</div>
+      Scroll to explore
     </div>
-  </section>
+    <div class="avail-badge"><span class="avail-dot"></span> Open to opportunities</div>
+  </div>
+</section>
 
+<!-- ══════════════ MARQUEE ══════════════ -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span>AI-First Design <span class="dot">✦</span></span>
+    <span>Figma & Prototyping <span class="dot">✦</span></span>
+    <span>Vibe Coding <span class="dot">✦</span></span>
+    <span>UX Research <span class="dot">✦</span></span>
+    <span>Design Systems <span class="dot">✦</span></span>
+    <span>Claude & AI Tools <span class="dot">✦</span></span>
+    <span>Fintech & SaaS <span class="dot">✦</span></span>
+    <span>Mobile & Web <span class="dot">✦</span></span>
+    <span>AI-First Design <span class="dot">✦</span></span>
+    <span>Figma & Prototyping <span class="dot">✦</span></span>
+    <span>Vibe Coding <span class="dot">✦</span></span>
+    <span>UX Research <span class="dot">✦</span></span>
+    <span>Design Systems <span class="dot">✦</span></span>
+    <span>Claude & AI Tools <span class="dot">✦</span></span>
+    <span>Fintech & SaaS <span class="dot">✦</span></span>
+    <span>Mobile & Web <span class="dot">✦</span></span>
+  </div>
 </div>
 
-<!-- ─────────────────────────────────────────────────────────────
-     WHY SWITCH
-───────────────────────────────────────────────────────────── -->
-<section id="why">
-  <div class="section-wrap">
-    <div class="reveal">
-      <h2 class="section-h2">{{WHY_HEADING}}</h2>
-      <p  class="section-sub">{{WHY_SUBTEXT}}</p>
+<!-- ══════════════ ABOUT ══════════════ -->
+<section id="about">
+  <svg class="deco" style="top:30px;right:60px;width:70px" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="#ff3eb5" stroke="#0d0d0d" stroke-width="3"/><circle cx="32" cy="32" r="11" fill="#0d0d0d"/><circle cx="32" cy="16" r="8" fill="#f7e24b" stroke="#0d0d0d" stroke-width="2.5"/><circle cx="32" cy="48" r="8" fill="#f7e24b" stroke="#0d0d0d" stroke-width="2.5"/><circle cx="16" cy="32" r="8" fill="#f7e24b" stroke="#0d0d0d" stroke-width="2.5"/><circle cx="48" cy="32" r="8" fill="#f7e24b" stroke="#0d0d0d" stroke-width="2.5"/></svg>
+
+  <div class="about-label reveal">About</div>
+  <p class="about-text reveal delay-1">
+    I'm an AI-first Product Designer who ships production-ready interfaces using Figma Make, Claude Code, and Cursor — not static mockups. I bring <em>strong craft judgment</em> to evaluate and push AI-generated output from acceptable into intentional, user-trusted design.<br><br>
+    Experienced across SaaS, fintech-adjacent, healthcare, and mobile products with a track record of shipping live apps on Google Play and the App Store.
+  </p>
+
+  <div class="about-grid">
+    <div class="about-card reveal delay-1">
+      <div class="num">6+</div>
+      <h3>Products shipped</h3>
+      <p>Live apps on Google Play & App Store, SaaS platforms, and Silicon Valley startup products.</p>
     </div>
-    <div class="usp-grid">
-
-      <!-- Card A — tall left column -->
-      <div class="usp-card usp-card-tall reveal" id="usp-a">
-        <div class="usp-bg"></div><!-- src: why.cards[0].bgImage -->
-        <div class="usp-grad usp-grad-default"></div>
-        <div class="usp-grad usp-grad-hover"></div>
-        <div class="usp-label">{{USP_A_LABEL}}</div>
-        <div class="usp-desc">{{USP_A_DESC}}</div>
-      </div>
-
-      <!-- Middle column -->
-      <div class="usp-col">
-        <div class="usp-card usp-card-half reveal d1" id="usp-b">
-          <div class="usp-bg"></div><!-- src: why.cards[1].bgImage -->
-          <div class="usp-grad usp-grad-default"></div>
-          <div class="usp-grad usp-grad-hover"></div>
-          <div class="usp-label">{{USP_B_LABEL}}</div>
-          <div class="usp-desc">{{USP_B_DESC}}</div>
-        </div>
-        <div class="usp-card usp-card-half reveal d2" id="usp-c">
-          <div class="usp-bg"></div><!-- src: why.cards[2].bgImage -->
-          <div class="usp-grad usp-grad-default"></div>
-          <div class="usp-grad usp-grad-hover"></div>
-          <div class="usp-label">{{USP_C_LABEL}}</div>
-          <div class="usp-desc">{{USP_C_DESC}}</div>
-        </div>
-      </div>
-
-      <!-- Right column -->
-      <div class="usp-col">
-        <div class="usp-card usp-card-half reveal d2" id="usp-d">
-          <div class="usp-bg"></div><!-- src: why.cards[3].bgImage -->
-          <div class="usp-grad usp-grad-default"></div>
-          <div class="usp-grad usp-grad-hover"></div>
-          <div class="usp-popup">
-            <div class="usp-popup-bar"></div>
-            <span class="usp-popup-label">{{USP_D_POPUP}}</span>
-          </div>
-          <div class="usp-badge">{{USP_D_BADGE}}</div>
-          <div class="usp-label">{{USP_D_LABEL}}</div>
-          <div class="usp-desc">{{USP_D_DESC}}</div>
-        </div>
-        <div class="usp-card usp-card-half reveal d3" id="usp-e">
-          <div class="usp-bg"></div><!-- src: why.cards[4].bgImage -->
-          <div class="usp-grad usp-grad-default"></div>
-          <div class="usp-grad usp-grad-hover"></div>
-          <div class="usp-label">{{USP_E_LABEL}}</div>
-          <div class="usp-desc">{{USP_E_DESC}}</div>
-        </div>
-      </div>
-
-    </div><!-- /usp-grid -->
+    <div class="about-card reveal delay-2">
+      <div class="num">4.8★</div>
+      <h3>App Store rating</h3>
+      <p>Salah Streak — 1K+ downloads on Google Play. Agent Polar — 4/5 stars on the App Store.</p>
+    </div>
+    <div class="about-card reveal delay-3" style="background:var(--purple)">
+      <h3>Design Philosophy</h3>
+      <p>AI should accelerate intent, not replace judgment. I use AI tools daily and apply senior design craft to push every output beyond "good enough" into intentional and user-trusted.</p>
+    </div>
+    <div class="about-card reveal delay-4" style="background:var(--green)">
+      <h3>Currently working on</h3>
+      <p>AI-first product workflows at AIO (Silicon Valley) — building Homepage and Product Collection pages using Claude vibe coding directly in production.</p>
+    </div>
   </div>
 </section>
 
-<!-- ─────────────────────────────────────────────────────────────
-     HOW IT WORKS
-───────────────────────────────────────────────────────────── -->
-<section id="how">
-  <div class="section-wrap" style="padding-bottom:0;">
-    <div class="reveal">
-      <h2 class="section-h2">{{HOW_HEADING}}</h2>
-      <p  class="section-sub">{{HOW_SUBTEXT}}</p>
+<!-- ══════════════ LOOKING FOR ══════════════ -->
+<section id="looking">
+
+  <svg class="deco d3" style="top:40px;right:50px;width:56px" viewBox="0 0 52 52"><ellipse cx="26" cy="26" rx="24" ry="16" fill="white" stroke="#0d0d0d" stroke-width="3"/><ellipse cx="26" cy="26" rx="12" ry="12" fill="#ff3eb5" stroke="#0d0d0d" stroke-width="2"/><circle cx="26" cy="26" r="6" fill="#0d0d0d"/><circle cx="22" cy="22" r="2.5" fill="white"/></svg>
+
+  <p class="looking-label reveal">I am looking forward to jobs that are...</p>
+  <div class="type-line"><span id="type-text"></span><span class="type-cursor"></span></div>
+
+  <div class="looking-cols">
+    <div class="skills-list reveal delay-1">
+      <div class="skill-pill">
+        <div class="skill-pill-icon">🎨</div>
+        <span class="skill-pill-text">Figma & Design Systems</span>
+        <div class="skill-pill-bar">
+          <div class="skill-pip filled"></div><div class="skill-pip filled"></div>
+          <div class="skill-pip filled"></div><div class="skill-pip filled"></div><div class="skill-pip filled"></div>
+        </div>
+      </div>
+      <div class="skill-pill">
+        <div class="skill-pill-icon">🤖</div>
+        <span class="skill-pill-text">AI-Assisted Design (Claude, Figma Make)</span>
+        <div class="skill-pill-bar">
+          <div class="skill-pip filled"></div><div class="skill-pip filled"></div>
+          <div class="skill-pip filled"></div><div class="skill-pip filled"></div><div class="skill-pip filled"></div>
+        </div>
+      </div>
+      <div class="skill-pill">
+        <div class="skill-pill-icon">⚡</div>
+        <span class="skill-pill-text">Vibe Coding (Claude Code, Cursor)</span>
+        <div class="skill-pill-bar">
+          <div class="skill-pip filled"></div><div class="skill-pip filled"></div>
+          <div class="skill-pip filled"></div><div class="skill-pip filled"></div><div class="skill-pip"></div>
+        </div>
+      </div>
+      <div class="skill-pill">
+        <div class="skill-pill-icon">🧠</div>
+        <span class="skill-pill-text">UX Research & Strategy</span>
+        <div class="skill-pill-bar">
+          <div class="skill-pip filled"></div><div class="skill-pip filled"></div>
+          <div class="skill-pip filled"></div><div class="skill-pip filled"></div><div class="skill-pip"></div>
+        </div>
+      </div>
+      <div class="skill-pill">
+        <div class="skill-pill-icon">📱</div>
+        <span class="skill-pill-text">Mobile & Web Product Design</span>
+        <div class="skill-pill-bar">
+          <div class="skill-pip filled"></div><div class="skill-pip filled"></div>
+          <div class="skill-pip filled"></div><div class="skill-pip filled"></div><div class="skill-pip filled"></div>
+        </div>
+      </div>
     </div>
-    <div class="video-wrap reveal" id="video-wrap"><!-- src: how.videoImage -->
-      <button class="play-btn" aria-label="Play video">
-        <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-      </button>
-    </div>
-    <div class="steps-grid">
-      <div class="step reveal">
-        <div class="step-num">{{STEP_1_NUM}}</div>
-        <div class="step-title">{{STEP_1_TITLE}}</div>
-        <div class="step-desc">{{STEP_1_DESC}}</div>
-      </div>
-      <div class="step reveal d1">
-        <div class="step-num">{{STEP_2_NUM}}</div>
-        <div class="step-title">{{STEP_2_TITLE}}</div>
-        <div class="step-desc">{{STEP_2_DESC}}</div>
-      </div>
-      <div class="step reveal d2">
-        <div class="step-num">{{STEP_3_NUM}}</div>
-        <div class="step-title">{{STEP_3_TITLE}}</div>
-        <div class="step-desc">{{STEP_3_DESC}}</div>
-      </div>
-      <div class="step reveal d3">
-        <div class="step-num">{{STEP_4_NUM}}</div>
-        <div class="step-title">{{STEP_4_TITLE}}</div>
-        <div class="step-desc">{{STEP_4_DESC}}</div>
-      </div>
-      <div class="step reveal d4">
-        <div class="step-num">{{STEP_5_NUM}}</div>
-        <div class="step-title">{{STEP_5_TITLE}}</div>
-        <div class="step-desc">{{STEP_5_DESC}}</div>
+
+    <div class="looking-mini-card reveal delay-2">
+      <div class="lmc-title">My toolkit</div>
+      <p class="lmc-sub">The tools I reach for every day to turn ideas into shipped products.</p>
+      <div class="tools-row">
+        <span class="tool-tag">Figma</span>
+        <span class="tool-tag">Figma Make</span>
+        <span class="tool-tag">Claude Code</span>
+        <span class="tool-tag">Cursor</span>
+        <span class="tool-tag">Google Stitch</span>
+        <span class="tool-tag">UXPilot</span>
+        <span class="tool-tag">Midjourney</span>
+        <span class="tool-tag">ChatGPT</span>
+        <span class="tool-tag">HTML/CSS</span>
+        <span class="tool-tag">Jira</span>
+        <span class="tool-tag">Git</span>
+        <span class="tool-tag">Miro</span>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ─────────────────────────────────────────────────────────────
-     HARDWARE
-───────────────────────────────────────────────────────────── -->
-<section id="hw" class="hw-section">
-  <div class="hw-head reveal">
-    <h2 class="section-h2">{{HW_HEADING}}</h2>
-    <p  class="section-sub">{{HW_SUBTEXT}}</p>
+<!-- ══════════════ PROJECTS ══════════════ -->
+<section id="projects">
+  <div class="section-header">
+    <h2 class="section-title reveal">Projects</h2>
+    <a href="#contact" class="see-all reveal">Let's work together →</a>
   </div>
-  <div class="hw-scroll">
-    <div class="hw-track" id="hw-track">
+  <div class="proj-grid">
 
-      <div class="hw-card reveal">
-        <div class="hw-img-wrap"><img src="{{HW_1_IMAGE}}" alt="{{HW_1_NAME}}"></div>
-        <div class="hw-info">
-          <div class="hw-name">{{HW_1_NAME}}</div>
-          <div class="hw-desc">{{HW_1_DESC}}</div>
-          <div class="hw-chips">
-            <div class="hw-chip"><span class="chip-val">{{HW_1_SPEC_1_VAL}}</span><span class="chip-lbl">{{HW_1_SPEC_1_LBL}}</span></div>
-            <div class="hw-chip"><span class="chip-val">{{HW_1_SPEC_2_VAL}}</span><span class="chip-lbl">{{HW_1_SPEC_2_LBL}}</span></div>
-            <div class="hw-chip"><span class="chip-lbl">{{HW_1_SPEC_3_LBL}}</span></div>
-          </div>
-        </div>
+    <div class="proj-card featured reveal" onclick="window.open('https://www.behance.net/gallery/251766885/Medcare-(AI-Powered)','_blank')">
+      <div class="proj-thumb" style="background:#111;padding:0;">
+        <img src="https://mir-s3-cdn-cf.behance.net/projects/404/c75d20251766885.Y3JvcCwxMzY1LDEwNjgsNiww.png" alt="Medcare AI Powered" style="width:100%;height:100%;object-fit:cover;display:block;">
+        <div class="proj-thumb-overlay"><span class="proj-thumb-cta">View on Behance ↗</span></div>
       </div>
-
-      <div class="hw-card reveal d1">
-        <div class="hw-img-wrap"><img src="{{HW_2_IMAGE}}" alt="{{HW_2_NAME}}"></div>
-        <div class="hw-info">
-          <div class="hw-name">{{HW_2_NAME}}</div>
-          <div class="hw-desc">{{HW_2_DESC}}</div>
-          <div class="hw-chips">
-            <div class="hw-chip"><span class="chip-val">{{HW_2_SPEC_1_VAL}}</span><span class="chip-lbl">{{HW_2_SPEC_1_LBL}}</span></div>
-            <div class="hw-chip"><span class="chip-lbl">{{HW_2_SPEC_2_LBL}}</span></div>
-            <div class="hw-chip"><span class="chip-val">{{HW_2_SPEC_3_VAL}}</span><span class="chip-lbl">{{HW_2_SPEC_3_LBL}}</span></div>
-          </div>
+      <div class="proj-body">
+        <div class="proj-tags">
+          <span class="ptag" style="background:#dbeafe">Healthcare</span>
+          <span class="ptag" style="background:#d4ffe0">AI-Powered</span>
+          <span class="ptag" style="background:#e0d4ff">Web App</span>
         </div>
+        <div class="proj-title-card">Medcare — AI-Powered</div>
+        <div class="proj-desc-card">An AI-powered healthcare platform designed for clarity and trust — simplifying complex medical workflows into an accessible, patient-centred experience.</div>
       </div>
+    </div>
 
-      <div class="hw-card reveal d2">
-        <div class="hw-img-wrap"><img src="{{HW_3_IMAGE}}" alt="{{HW_3_NAME}}"></div>
-        <div class="hw-info">
-          <div class="hw-name">{{HW_3_NAME}}</div>
-          <div class="hw-desc">{{HW_3_DESC}}</div>
-          <div class="hw-chips">
-            <div class="hw-chip"><span class="chip-val">{{HW_3_SPEC_1_VAL}}</span><span class="chip-lbl">{{HW_3_SPEC_1_LBL}}</span></div>
-            <div class="hw-chip"><span class="chip-lbl">{{HW_3_SPEC_2_LBL}}</span></div>
-            <div class="hw-chip"><span class="chip-lbl">{{HW_3_SPEC_3_LBL}}</span></div>
-          </div>
+    <div class="proj-card reveal delay-1" onclick="cardClick(this)">
+      <div class="proj-thumb" style="background:linear-gradient(135deg,#1a1a2e,#7c6ff7)">
+        <span>🕌</span>
+        <div class="proj-thumb-overlay"><span class="proj-thumb-cta">Google Play ↗</span></div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-tags">
+          <span class="ptag" style="background:#e0d4ff">Mobile App</span>
+          <span class="ptag" style="background:#d4ffe0">Figma Make</span>
+          <span class="ptag" style="background:#fff8cc">Android</span>
         </div>
+        <div class="proj-title-card">Salah Streak — Prayer Habit Tracker</div>
+        <div class="proj-desc-card">Designed end-to-end using Figma Make. A privacy-first Muslim prayer habit tracker — streak tracking, analytics heatmaps, milestone badges, and one-tap interactions. 4.8★ with 1K+ downloads on Google Play.</div>
       </div>
+    </div>
 
-      <div class="hw-card reveal d3">
-        <div class="hw-img-wrap"><img src="{{HW_4_IMAGE}}" alt="{{HW_4_NAME}}"></div>
-        <div class="hw-info">
-          <div class="hw-name">{{HW_4_NAME}}</div>
-          <div class="hw-desc">{{HW_4_DESC}}</div>
-          <div class="hw-chips">
-            <div class="hw-chip"><span class="chip-val">{{HW_4_SPEC_1_VAL}}</span><span class="chip-lbl">{{HW_4_SPEC_1_LBL}}</span></div>
-            <div class="hw-chip"><span class="chip-val">{{HW_4_SPEC_2_VAL}}</span><span class="chip-lbl">{{HW_4_SPEC_2_LBL}}</span></div>
-            <div class="hw-chip"><span class="chip-val">{{HW_4_SPEC_3_VAL}}</span><span class="chip-lbl">{{HW_4_SPEC_3_LBL}}</span></div>
-          </div>
+    <div class="proj-card reveal delay-2" onclick="cardClick(this)">
+      <div class="proj-thumb" style="background:linear-gradient(135deg,#0f2027,#203a43,#2c5364)">
+        <span>🛡️</span>
+        <div class="proj-thumb-overlay"><span class="proj-thumb-cta">App Store ↗</span></div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-tags">
+          <span class="ptag" style="background:#d4d4ff">iOS App</span>
+          <span class="ptag" style="background:#ffd6e0">Cybersecurity</span>
+          <span class="ptag" style="background:#d4ffe0">Live App</span>
         </div>
+        <div class="proj-title-card">Agent Polar — Cybersecurity Learning</div>
+        <div class="proj-desc-card">End-to-end UX/UI for a live iOS app, simplifying complex cybersecurity concepts through an intuitive, accessible interface. Rated 4/5 on the App Store.</div>
       </div>
+    </div>
 
-      <div class="hw-card reveal d4">
-        <div class="hw-img-wrap"><img src="{{HW_5_IMAGE}}" alt="{{HW_5_NAME}}"></div>
-        <div class="hw-info">
-          <div class="hw-name">{{HW_5_NAME}}</div>
-          <div class="hw-desc">{{HW_5_DESC}}</div>
-          <div class="hw-chips">
-            <div class="hw-chip"><span class="chip-val">{{HW_5_SPEC_1_VAL}}</span><span class="chip-lbl">{{HW_5_SPEC_1_LBL}}</span></div>
-            <div class="hw-chip"><span class="chip-lbl">{{HW_5_SPEC_2_LBL}}</span></div>
-            <div class="hw-chip"><span class="chip-lbl">{{HW_5_SPEC_3_LBL}}</span></div>
-          </div>
+    <div class="proj-card reveal delay-1" onclick="window.open('https://www.behance.net/gallery/251610509/Sift-Subscription-Tracker','_blank')">
+      <div class="proj-thumb" style="background:#111;padding:0;">
+        <img src="https://mir-s3-cdn-cf.behance.net/projects/404/f4bc6d251610509.Y3JvcCwzOTAwLDMwNTAsMCw5.png" alt="Sift Subscription Tracker" style="width:100%;height:100%;object-fit:cover;display:block;">
+        <div class="proj-thumb-overlay"><span class="proj-thumb-cta">View on Behance ↗</span></div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-tags">
+          <span class="ptag" style="background:#ede9fe">Fintech</span>
+          <span class="ptag" style="background:#ffd6e0">Mobile App</span>
+          <span class="ptag" style="background:#fff8cc">Tracker</span>
         </div>
+        <div class="proj-title-card">Sift — Subscription Tracker</div>
+        <div class="proj-desc-card">A clean, intuitive subscription management app helping users track, manage, and cut recurring costs — turning financial complexity into calm, actionable clarity.</div>
       </div>
+    </div>
 
+    <div class="proj-card reveal delay-1" onclick="window.open('https://www.behance.net/gallery/239993553/Docnova-Web-App-UIUX-Case-Study','_blank')">
+      <div class="proj-thumb" style="background:#111;padding:0;">
+        <img src="https://mir-s3-cdn-cf.behance.net/projects/404/b4ba89239993553.Y3JvcCwyNzcxLDIxNjgsNTQsMA.png" alt="Docnova Web App" style="width:100%;height:100%;object-fit:cover;display:block;">
+        <div class="proj-thumb-overlay"><span class="proj-thumb-cta">View on Behance ↗</span></div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-tags">
+          <span class="ptag" style="background:#d4ffe0">Document AI</span>
+          <span class="ptag" style="background:#e0d4ff">Web App</span>
+        </div>
+        <div class="proj-title-card">Docnova — AI Document Intelligence</div>
+        <div class="proj-desc-card">Converts unstructured PDFs into structured business data. Trust-focused UI patterns make complex data transformation feel safe and transparent to business users.</div>
+      </div>
+    </div>
+
+    <div class="proj-card reveal delay-2" onclick="window.open('https://www.behance.net/gallery/251757697/AIO-Website-Case-Study','_blank')">
+      <div class="proj-thumb" style="background:#111;padding:0;">
+        <img src="https://mir-s3-cdn-cf.behance.net/projects/404/a0fa4f251757697.Y3JvcCwyMjQ4LDE3NTgsNTUsNDQ.png" alt="AIO Website Case Study" style="width:100%;height:100%;object-fit:cover;display:block;">
+        <div class="proj-thumb-overlay"><span class="proj-thumb-cta">View on Behance ↗</span></div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-tags">
+          <span class="ptag" style="background:#e0d4ff">Web App</span>
+          <span class="ptag" style="background:#d4ffe0">Vibe Coded</span>
+        </div>
+        <div class="proj-title-card">AIO Website — Silicon Valley Startup</div>
+        <div class="proj-desc-card">Homepage and Product Collection pages built using Claude vibe coding — AI-assisted development integrated directly into the design workflow. aioapp.com</div>
+      </div>
+    </div>
+
+    <div class="proj-card reveal delay-2" onclick="window.open('https://www.behance.net/gallery/238917341/Nutritrack-Landing-Page','_blank')">
+      <div class="proj-thumb" style="background:#111;padding:0;">
+        <img src="https://mir-s3-cdn-cf.behance.net/projects/404/7f3746238917341.Y3JvcCwxNDM4LDExMjUsMzIsMA.png" alt="Nutritrack Landing Page" style="width:100%;height:100%;object-fit:cover;display:block;">
+        <div class="proj-thumb-overlay"><span class="proj-thumb-cta">View on Behance ↗</span></div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-tags">
+          <span class="ptag" style="background:#d4ffe0">Health & Wellness</span>
+          <span class="ptag" style="background:#fff8cc">Landing Page</span>
+        </div>
+        <div class="proj-title-card">Nutritrack — Landing Page</div>
+        <div class="proj-desc-card">A high-conversion landing page for a nutrition tracking app — clean layout, clear value proposition, and a design that builds trust from the first scroll.</div>
+      </div>
+    </div>
+
+    <div class="proj-card reveal delay-3" onclick="window.open('https://www.behance.net/gallery/228974709/Invoice_Dashboard','_blank')">
+      <div class="proj-thumb" style="background:#111;padding:0;">
+        <img src="https://mir-s3-cdn-cf.behance.net/projects/404/4f797f228974709.Y3JvcCwzNDM5LDI2OTAsMjk3LDA.png" alt="Invoice Dashboard" style="width:100%;height:100%;object-fit:cover;display:block;">
+        <div class="proj-thumb-overlay"><span class="proj-thumb-cta">View on Behance ↗</span></div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-tags">
+          <span class="ptag" style="background:#ffe0d4">SaaS</span>
+          <span class="ptag" style="background:#e0d4ff">Dashboard</span>
+        </div>
+        <div class="proj-title-card">Invoice Dashboard</div>
+        <div class="proj-desc-card">A clean SaaS invoice management dashboard — clear data hierarchy, intuitive filtering, and an interface that makes financial tracking effortless.</div>
+      </div>
+    </div>
+
+    <div class="proj-card reveal delay-3" onclick="window.open('https://www.behance.net/gallery/228975219/Workspace-Dashboard','_blank')">
+      <div class="proj-thumb" style="background:#111;padding:0;">
+        <img src="https://mir-s3-cdn-cf.behance.net/projects/404/202a28228975219.Y3JvcCwyODExLDIxOTksNjQ3LDA.png" alt="Workspace Dashboard" style="width:100%;height:100%;object-fit:cover;display:block;">
+        <div class="proj-thumb-overlay"><span class="proj-thumb-cta">View on Behance ↗</span></div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-tags">
+          <span class="ptag" style="background:#d4ffe0">SaaS</span>
+          <span class="ptag" style="background:#e0d4ff">Dashboard</span>
+        </div>
+        <div class="proj-title-card">Workspace Dashboard</div>
+        <div class="proj-desc-card">A productivity-focused workspace dashboard designed for teams — clear visual structure, smart information hierarchy, and a calm, focused aesthetic.</div>
+      </div>
+    </div>
+
+    <div class="proj-card reveal delay-3" onclick="window.open('https://www.behance.net/gallery/208855751/Fake_3D_Rotation_Prototyping','_blank')">
+      <div class="proj-thumb" style="background:#111;padding:0;">
+        <img src="https://mir-s3-cdn-cf.behance.net/projects/404/801200208855751.Y3JvcCwyMzAxLDE4MDAsNTEsMA.png" alt="Fake 3D Rotation Prototyping" style="width:100%;height:100%;object-fit:cover;display:block;">
+        <div class="proj-thumb-overlay"><span class="proj-thumb-cta">View on Behance ↗</span></div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-tags">
+          <span class="ptag" style="background:#fff8cc">Prototyping</span>
+          <span class="ptag" style="background:#ffd6e0">Motion</span>
+        </div>
+        <div class="proj-title-card">Fake 3D Rotation — Prototyping</div>
+        <div class="proj-desc-card">An advanced Figma prototyping experiment simulating realistic 3D rotation effects — pushing the limits of interaction design without a single line of code.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════ EXPERIENCE ══════════════ -->
+<section id="experience" style="padding:80px 48px;background:var(--off-white);border-bottom:var(--border);">
+  <div class="section-header">
+    <h2 class="section-title reveal">Experience</h2>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:20px;max-width:900px;">
+
+    <div class="about-card reveal delay-1" style="position:relative;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+        <div>
+          <h3 style="font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:800;">AI-First Product Designer</h3>
+          <div style="font-size:.95rem;font-weight:700;color:var(--purple-deep);">AIO — Silicon Valley Startup</div>
+        </div>
+        <span class="ptag" style="background:#e0d4ff;white-space:nowrap;">Jan 2026 – Present</span>
+      </div>
+      <p style="font-size:.93rem;line-height:1.65;color:#444;">Designed and shipped Homepage and Product Collection pages using an AI-first workflow — prompting, generating, and refining directly in the product. Leveraged Claude (vibe coding) to build interactive, production-ready pages, applying senior design judgment to evaluate AI output for coherence, usability, and brand alignment.</p>
+    </div>
+
+    <div class="about-card reveal delay-2" style="position:relative;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+        <div>
+          <h3 style="font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:800;">Associate Product Designer</h3>
+          <div style="font-size:.95rem;font-weight:700;color:var(--purple-deep);">CCRIPT Agency</div>
+        </div>
+        <span class="ptag" style="background:#d4ffe0;white-space:nowrap;">Jan 2025 – Apr 2025</span>
+      </div>
+      <p style="font-size:.93rem;line-height:1.65;color:#444;">Designed SaaS, healthcare, and digital products end-to-end — from problem framing and user research through to shipped, production-quality UI. Partnered directly with the founder and stakeholders, and built reusable component libraries to ensure consistency and reduce handoff friction with engineering.</p>
+    </div>
+
+    <div class="about-card reveal delay-3" style="position:relative;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+        <div>
+          <h3 style="font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:800;">People Experience Intern – Digitalization</h3>
+          <div style="font-size:.95rem;font-weight:700;color:var(--purple-deep);">Jazz</div>
+        </div>
+        <span class="ptag" style="background:#fff8cc;white-space:nowrap;">Dec 2024 – Jan 2025</span>
+      </div>
+      <p style="font-size:.93rem;line-height:1.65;color:#444;">Audited and optimised internal employee-facing digital tools to improve usability and workplace efficiency. Contributed to the digitalization of internal workflows, applying user-centred thinking to reduce friction.</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+      <div class="about-card reveal delay-3" style="position:relative;">
+        <div style="margin-bottom:10px;">
+          <h3 style="font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:800;">UI/UX Designer Intern</h3>
+          <div style="font-size:.9rem;font-weight:700;color:var(--purple-deep);">Tixer Tech</div>
+          <span style="font-size:.8rem;color:#888;">Apr – Jun 2023</span>
+        </div>
+        <p style="font-size:.88rem;line-height:1.6;color:#444;">Redesigned two live products and designed one from scratch, owning the full UX process from wireframing to high-fidelity prototype.</p>
+      </div>
+      <div class="about-card reveal delay-4" style="position:relative;">
+        <div style="margin-bottom:10px;">
+          <h3 style="font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:800;">UI/UX Designer Intern</h3>
+          <div style="font-size:.9rem;font-weight:700;color:var(--purple-deep);">DA Tech</div>
+          <span style="font-size:.8rem;color:#888;">Aug – Oct 2023</span>
+        </div>
+        <p style="font-size:.88rem;line-height:1.6;color:#444;">Partnered with developers to deliver a user-focused web application, closing the design-to-code gap through tight collaboration and iterative feedback loops.</p>
+      </div>
+    </div>
+
+    <!-- Certifications -->
+    <div style="margin-top:16px;">
+      <h3 class="reveal" style="font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;margin-bottom:16px;">Certifications</h3>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;">
+        <span class="tool-tag reveal" style="background:var(--yellow);">🎓 Google — Foundations of UX Design</span>
+        <span class="tool-tag reveal delay-1" style="background:var(--yellow);">🎓 Google — UX Design Process</span>
+        <span class="tool-tag reveal delay-2" style="background:var(--purple);">🤖 Anthropic — Prompt Engineering with Claude</span>
+        <span class="tool-tag reveal delay-3" style="background:var(--purple);">✦ Figma — AI-First Design with Figma Make</span>
+        <span class="tool-tag reveal delay-4" style="background:var(--green);">🧠 Atomcamp — AI Fundamentals</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════ PROCESS ══════════════ -->
+<section id="process">
+  <div class="section-header">
+    <h2 class="section-title reveal">How I work</h2>
+  </div>
+  <div class="process-grid">
+    <div class="process-card reveal" data-num="01">
+      <div class="process-icon">🔍</div>
+      <h3>Discover</h3>
+      <p>Deep user research, empathy mapping, and problem framing. I ask the hard questions early — before a single frame is opened.</p>
+    </div>
+    <div class="process-card reveal delay-1" data-num="02">
+      <div class="process-icon">🤖</div>
+      <h3>Prompt & Generate</h3>
+      <p>I use Claude, Figma Make, and Cursor to generate real, production-ready interfaces — not static mockups. AI accelerates intent.</p>
+    </div>
+    <div class="process-card reveal delay-2" data-num="03">
+      <div class="process-icon">✏️</div>
+      <h3>Refine & Judge</h3>
+      <p>Senior design judgment applied to every AI output. I push beyond "acceptable" into coherent, usable, brand-aligned design.</p>
+    </div>
+    <div class="process-card reveal delay-3" data-num="04">
+      <div class="process-icon">🚀</div>
+      <h3>Ship</h3>
+      <p>Production-ready components, real design system tokens, and tight engineer collaboration — no handoff friction, just shipped product.</p>
     </div>
   </div>
 </section>
 
-<!-- ─────────────────────────────────────────────────────────────
-     PRICING
-───────────────────────────────────────────────────────────── -->
-<section id="pricing-a">
-  <p  class="pa-label">{{PRICING_LABEL}}</p>
-  <h2 class="pa-head">{{PRICING_HEADING}}</h2>
-  <p  class="pa-sub">{{PRICING_SUBTEXT}}</p>
-  <div class="pa-grid">
+<!-- ══════════════ CONTACT ══════════════ -->
+<section id="contact">
+  <!-- Big deco flowers -->
+  <svg class="deco" style="bottom:60px;left:40px;width:80px;position:absolute;opacity:.25" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="#ff3eb5" stroke="white" stroke-width="3"/><circle cx="32" cy="32" r="11" fill="white"/><circle cx="32" cy="16" r="8" fill="#f7e24b" stroke="white" stroke-width="2.5"/><circle cx="32" cy="48" r="8" fill="#f7e24b" stroke="white" stroke-width="2.5"/><circle cx="16" cy="32" r="8" fill="#f7e24b" stroke="white" stroke-width="2.5"/><circle cx="48" cy="32" r="8" fill="#f7e24b" stroke="white" stroke-width="2.5"/></svg>
+  <svg class="deco d2" style="top:60px;right:60px;width:60px;position:absolute;opacity:.2" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="#b8f763" stroke="white" stroke-width="3"/><circle cx="32" cy="32" r="11" fill="white"/><circle cx="32" cy="16" r="8" fill="#f7e24b" stroke="white" stroke-width="2.5"/><circle cx="32" cy="48" r="8" fill="#f7e24b" stroke="white" stroke-width="2.5"/><circle cx="16" cy="32" r="8" fill="#f7e24b" stroke="white" stroke-width="2.5"/><circle cx="48" cy="32" r="8" fill="#f7e24b" stroke="white" stroke-width="2.5"/></svg>
 
-    <div class="pa-card">
-      <div class="pa-plan">{{PLAN_1_NAME}}</div>
-      <div class="pa-price-wrap">
-        <span class="pa-price-big">{{PLAN_1_PRICE}}</span>
-        <span class="pa-price-period">{{PLAN_1_PERIOD}}</span>
-      </div>
-      <p class="pa-tagline">{{PLAN_1_TAGLINE}}</p>
-      <hr class="pa-divider">
-      <ul class="pa-list">
-        <li><span class="pa-dot"></span>{{PLAN_1_FEATURE_1}}</li>
-        <li><span class="pa-dot"></span>{{PLAN_1_FEATURE_2}}</li>
-        <li><span class="pa-dot"></span>{{PLAN_1_FEATURE_3}}</li>
-        <li><span class="pa-dot"></span>{{PLAN_1_FEATURE_4}}</li>
-        <li><span class="pa-dot"></span>{{PLAN_1_FEATURE_5}}</li>
-      </ul>
-      <button class="pa-cta" id="plan-1-cta">{{PLAN_1_CTA}}</button>
+  <div class="contact-inner">
+    <h2 class="contact-big reveal">Get in<br><span>touch!</span></h2>
+    <p class="contact-sub reveal delay-1">Have a project in mind? Want to collaborate on something AI-first? Or just want to say hi? My inbox is always open.</p>
+    <div class="contact-links reveal delay-2">
+      <a href="mailto:heenaatta19@gmail.com" class="c-link email">✉ heenaatta19@gmail.com</a>
+      <a href="https://behance.net/hinakhan50" class="c-link" target="_blank">Behance ↗</a>
+      <a href="https://linkedin.com/in/hina-khan5418/" class="c-link" target="_blank">LinkedIn ↗</a>
+      <a href="tel:+923347484220" class="c-link">📞 +92 334 748 4220</a>
     </div>
+  </div>
 
-    <div class="pa-card pa-card-featured">
-      <div class="pa-plan">{{PLAN_2_NAME}}</div>
-      <div class="pa-price-wrap">
-        <span class="pa-price-big">{{PLAN_2_PRICE}}</span>
-        <span class="pa-price-period">{{PLAN_2_PERIOD}}</span>
-      </div>
-      <p class="pa-tagline">{{PLAN_2_TAGLINE}}</p>
-      <hr class="pa-divider">
-      <ul class="pa-list">
-        <li><span class="pa-dot" style="background:rgba(255,255,255,0.5);"></span>{{PLAN_2_FEATURE_1}}</li>
-        <li><span class="pa-dot" style="background:rgba(255,255,255,0.5);"></span>{{PLAN_2_FEATURE_2}}</li>
-        <li><span class="pa-dot" style="background:rgba(255,255,255,0.5);"></span>{{PLAN_2_FEATURE_3}}</li>
-        <li><span class="pa-dot" style="background:rgba(255,255,255,0.5);"></span>{{PLAN_2_FEATURE_4}}</li>
-        <li><span class="pa-dot" style="background:rgba(255,255,255,0.5);"></span>{{PLAN_2_FEATURE_5}}</li>
-      </ul>
-      <button class="pa-cta" id="plan-2-cta">{{PLAN_2_CTA}}</button>
-    </div>
-
-    <div class="pa-includes">
-      <div class="pa-includes-label">{{PRICING_INCLUDES_LABEL}}</div>
-      <div class="pa-includes-items">
-        <div class="pa-includes-item"><div class="pa-check"><svg viewBox="0 0 8 8" fill="none"><path d="M1 4l2 2 4-4" stroke="#f9674e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>{{PRICING_INCLUDE_1}}</div>
-        <div class="pa-includes-item"><div class="pa-check"><svg viewBox="0 0 8 8" fill="none"><path d="M1 4l2 2 4-4" stroke="#f9674e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>{{PRICING_INCLUDE_2}}</div>
-        <div class="pa-includes-item"><div class="pa-check"><svg viewBox="0 0 8 8" fill="none"><path d="M1 4l2 2 4-4" stroke="#f9674e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>{{PRICING_INCLUDE_3}}</div>
-        <div class="pa-includes-item"><div class="pa-check"><svg viewBox="0 0 8 8" fill="none"><path d="M1 4l2 2 4-4" stroke="#f9674e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>{{PRICING_INCLUDE_4}}</div>
-      </div>
-    </div>
-
+  <div class="footer-line">
+    <span class="footer-logo">hina.design</span>
+    <span>Designed & built by Hina Khan Bangash · 2026</span>
+    <span>AI-First Product Designer · Open to work</span>
   </div>
 </section>
 
-<!-- ─────────────────────────────────────────────────────────────
-     FAQ
-───────────────────────────────────────────────────────────── -->
-<section id="faq-a">
-  <div class="fa-wrap">
-    <div class="fa-left">
-      <h2 class="fa-heading">{{FAQ_HEADING}}</h2>
-      <p  class="fa-sub">{{FAQ_SUBTEXT}}</p>
-      <a href="{{FAQ_CTA_HREF}}" class="pill-btn" style="font-size:14px;padding:8px 8px 8px 18px;">
-        {{FAQ_CTA_LABEL}}
-        <span class="icon-circle"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      </a>
-    </div>
-    <div id="fa-items">
-      <div class="fa-item"><button class="fa-btn" onclick="toggleFaq(0)">{{FAQ_Q1}}<span class="fa-icon">+</span></button><div class="fa-answer">{{FAQ_A1}}</div></div>
-      <div class="fa-item"><button class="fa-btn" onclick="toggleFaq(1)">{{FAQ_Q2}}<span class="fa-icon">+</span></button><div class="fa-answer">{{FAQ_A2}}</div></div>
-      <div class="fa-item"><button class="fa-btn" onclick="toggleFaq(2)">{{FAQ_Q3}}<span class="fa-icon">+</span></button><div class="fa-answer">{{FAQ_A3}}</div></div>
-      <div class="fa-item"><button class="fa-btn" onclick="toggleFaq(3)">{{FAQ_Q4}}<span class="fa-icon">+</span></button><div class="fa-answer">{{FAQ_A4}}</div></div>
-      <div class="fa-item"><button class="fa-btn" onclick="toggleFaq(4)">{{FAQ_Q5}}<span class="fa-icon">+</span></button><div class="fa-answer">{{FAQ_A5}}</div></div>
-      <div class="fa-item"><button class="fa-btn" onclick="toggleFaq(5)">{{FAQ_Q6}}<span class="fa-icon">+</span></button><div class="fa-answer">{{FAQ_A6}}</div></div>
-    </div>
-  </div>
-</section>
-
-<!-- ─────────────────────────────────────────────────────────────
-     CTA + FOOTER
-───────────────────────────────────────────────────────────── -->
-<section id="cta-footer">
-  <div class="cta-box">
-    <div class="cta-bg" id="cta-bg"></div><!-- src: cta.bgImage -->
-    <div class="cta-overlay"></div>
-    <div class="cta-content reveal">
-      <h2 class="cta-h2">{{CTA_HEADING}}</h2>
-      <p  class="cta-p">{{CTA_SUBTEXT}}</p>
-      <a href="{{CTA_HREF}}" class="pill-btn" style="margin-top:4px;">
-        {{CTA_LABEL}}
-        <span class="icon-circle"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      </a>
-    </div>
-  </div>
-  <div class="footer-top">
-    <div class="f-brand">
-      <div class="f-logo-text">{{FOOTER_LOGO}}</div>
-      <div class="f-contact">
-        <span>{{FOOTER_PHONE}}</span>
-        <span><a href="mailto:{{FOOTER_EMAIL}}">{{FOOTER_EMAIL}}</a></span>
-        <span>{{FOOTER_ADDRESS}}</span>
-      </div>
-      <div class="f-socials">
-        <a href="{{FOOTER_FACEBOOK}}" class="f-social" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="rgba(255,255,255,0.7)"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
-        <a href="{{FOOTER_INSTAGRAM}}" class="f-social" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="rgba(255,255,255,0.7)"/></svg></a>
-        <a href="{{FOOTER_LINKEDIN}}" class="f-social" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="rgba(255,255,255,0.7)"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
-        <a href="{{FOOTER_YOUTUBE}}" class="f-social" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="rgba(255,255,255,0.7)"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 00-1.95 1.96A29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.41 19.58C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.96A29 29 0 0023 12a29 29 0 00-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="#1d1d1d"/></svg></a>
-      </div>
-    </div>
-    <div class="f-links">
-      <div>
-        <div class="f-col-title">{{FOOTER_COL1_TITLE}}</div>
-        <ul class="f-col-list">
-          <li><a href="{{FOOTER_COL1_L1_HREF}}">{{FOOTER_COL1_L1}}</a></li>
-          <li><a href="{{FOOTER_COL1_L2_HREF}}">{{FOOTER_COL1_L2}}</a></li>
-          <li><a href="{{FOOTER_COL1_L3_HREF}}">{{FOOTER_COL1_L3}}</a></li>
-          <li><a href="{{FOOTER_COL1_L4_HREF}}">{{FOOTER_COL1_L4}}</a></li>
-          <li><a href="{{FOOTER_COL1_L5_HREF}}">{{FOOTER_COL1_L5}}</a></li>
-          <li><a href="{{FOOTER_COL1_L6_HREF}}">{{FOOTER_COL1_L6}}</a></li>
-        </ul>
-      </div>
-      <div>
-        <div class="f-col-title">{{FOOTER_COL2_TITLE}}</div>
-        <ul class="f-col-list">
-          <li><a href="{{FOOTER_COL2_L1_HREF}}">{{FOOTER_COL2_L1}}</a></li>
-          <li><a href="{{FOOTER_COL2_L2_HREF}}">{{FOOTER_COL2_L2}}</a></li>
-        </ul>
-      </div>
-      <div>
-        <div class="f-col-title">{{FOOTER_COL3_TITLE}}</div>
-        <ul class="f-col-list">
-          <li><a href="{{FOOTER_COL3_L1_HREF}}">{{FOOTER_COL3_L1}}</a></li>
-          <li><a href="{{FOOTER_COL3_L2_HREF}}">{{FOOTER_COL3_L2}}</a></li>
-        </ul>
-      </div>
-    </div>
-  </div>
-  <div class="f-copy">{{FOOTER_COPYRIGHT}}</div>
-</section>
-
-<!-- ─────────────────────────────────────────────────────────────
-     SCRIPT — loads content.json, swaps every {{TOKEN}}
-───────────────────────────────────────────────────────────── -->
+<!-- ══════════════════════════════════════
+   JS
+══════════════════════════════════════ -->
 <script>
-(async () => {
-  // ── 1. Load JSON ────────────────────────────────────────────
-  const res  = await fetch('content.json');
-  const data = await res.json();
+/* ── CURSOR ── */
+const cur = document.getElementById('cur');
+const ring = document.getElementById('cur-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; cur.style.left=mx+'px'; cur.style.top=my+'px'; });
+(function animRing(){ rx+=(mx-rx)*.13; ry+=(my-ry)*.13; ring.style.left=rx+'px'; ring.style.top=ry+'px'; requestAnimationFrame(animRing); })();
+document.querySelectorAll('a,button,.proj-card,.skill-pill,.about-card,.process-card,.tool-tag,.c-link').forEach(el=>{
+  el.addEventListener('mouseenter',()=>cur.classList.add('hover'));
+  el.addEventListener('mouseleave',()=>cur.classList.remove('hover'));
+});
 
-  // ── 2. Flat token map — every {{TOKEN}} → its value ─────────
-  const tokens = {
-    // Page
-    PAGE_TITLE: data.pageTitle,
+/* ── SCROLL REVEAL ── */
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('up'); });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
 
-    // Nav
-    NAV_LOGO:        data.nav.logo,
-    NAV_LOGIN_LABEL: data.nav.loginLabel,
-    NAV_LOGIN_HREF:  data.nav.loginHref,
-    NAV_DEMO_LABEL:  data.nav.demoLabel,
-    NAV_DEMO_HREF:   data.nav.demoHref,
+/* ── TYPEWRITER ── */
+const words = ['AI-first.','impactful.','production-ready.','user-trusted.','intentional.','collaborative.'];
+let wi=0, ci=0, deleting=false;
+const typeEl = document.getElementById('type-text');
+function type(){
+  const w = words[wi];
+  if(!deleting){
+    typeEl.textContent = w.slice(0,++ci);
+    if(ci===w.length){ setTimeout(()=>deleting=true, 1800); setTimeout(type,1800+60); return; }
+  } else {
+    typeEl.textContent = w.slice(0,--ci);
+    if(ci===0){ deleting=false; wi=(wi+1)%words.length; setTimeout(type,400); return; }
+  }
+  setTimeout(type, deleting ? 45 : 85);
+}
+type();
 
-    // Hero
-    HERO_HEADING:  data.hero.heading,
-    HERO_SUBTEXT:  data.hero.subtext,
-    HERO_CTA_LABEL: data.hero.ctaLabel,
-    HERO_CTA_HREF:  data.hero.ctaHref,
+/* ── NAV ACTIVE STATE ON SCROLL ── */
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', ()=>{
+  let cur2='';
+  sections.forEach(s=>{ if(window.scrollY>=s.offsetTop-120) cur2=s.id; });
+  navLinks.forEach(a=>{ a.classList.toggle('active', a.getAttribute('href')==='#'+cur2); });
+});
 
-    // Why / USP
-    WHY_HEADING: data.why.heading,
-    WHY_SUBTEXT: data.why.subtext,
-    USP_A_LABEL: data.why.cards[0].label,
-    USP_A_DESC:  data.why.cards[0].desc,
-    USP_B_LABEL: data.why.cards[1].label,
-    USP_B_DESC:  data.why.cards[1].desc,
-    USP_C_LABEL: data.why.cards[2].label,
-    USP_C_DESC:  data.why.cards[2].desc,
-    USP_D_LABEL: data.why.cards[3].label,
-    USP_D_DESC:  data.why.cards[3].desc,
-    USP_D_POPUP: data.why.cards[3].popup,
-    USP_D_BADGE: data.why.cards[3].badge,
-    USP_E_LABEL: data.why.cards[4].label,
-    USP_E_DESC:  data.why.cards[4].desc,
+/* ── PROJECT CARD CLICK RIPPLE ── */
+function cardClick(card){
+  const r = card.getBoundingClientRect();
+  const ripple = document.createElement('span');
+  ripple.style.cssText = `position:absolute;width:20px;height:20px;background:var(--yellow);border-radius:50%;
+    top:${r.height/2-10}px;left:${r.width/2-10}px;transform:scale(0);
+    transition:transform .5s ease,opacity .5s ease;opacity:.8;pointer-events:none;z-index:99;`;
+  card.appendChild(ripple);
+  requestAnimationFrame(()=>{ ripple.style.transform='scale(30)'; ripple.style.opacity='0'; });
+  setTimeout(()=>ripple.remove(), 600);
+}
 
-    // How it works
-    HOW_HEADING: data.how.heading,
-    HOW_SUBTEXT: data.how.subtext,
-    STEP_1_NUM: data.how.steps[0].num,   STEP_1_TITLE: data.how.steps[0].title,   STEP_1_DESC: data.how.steps[0].desc,
-    STEP_2_NUM: data.how.steps[1].num,   STEP_2_TITLE: data.how.steps[1].title,   STEP_2_DESC: data.how.steps[1].desc,
-    STEP_3_NUM: data.how.steps[2].num,   STEP_3_TITLE: data.how.steps[2].title,   STEP_3_DESC: data.how.steps[2].desc,
-    STEP_4_NUM: data.how.steps[3].num,   STEP_4_TITLE: data.how.steps[3].title,   STEP_4_DESC: data.how.steps[3].desc,
-    STEP_5_NUM: data.how.steps[4].num,   STEP_5_TITLE: data.how.steps[4].title,   STEP_5_DESC: data.how.steps[4].desc,
-
-    // Hardware
-    HW_HEADING: data.hardware.heading,
-    HW_SUBTEXT: data.hardware.subtext,
-    HW_1_IMAGE: data.hardware.items[0].image, HW_1_NAME: data.hardware.items[0].name, HW_1_DESC: data.hardware.items[0].desc,
-    HW_1_SPEC_1_VAL: data.hardware.items[0].specs[0].val, HW_1_SPEC_1_LBL: data.hardware.items[0].specs[0].lbl,
-    HW_1_SPEC_2_VAL: data.hardware.items[0].specs[1].val, HW_1_SPEC_2_LBL: data.hardware.items[0].specs[1].lbl,
-    HW_1_SPEC_3_LBL: data.hardware.items[0].specs[2].lbl,
-    HW_2_IMAGE: data.hardware.items[1].image, HW_2_NAME: data.hardware.items[1].name, HW_2_DESC: data.hardware.items[1].desc,
-    HW_2_SPEC_1_VAL: data.hardware.items[1].specs[0].val, HW_2_SPEC_1_LBL: data.hardware.items[1].specs[0].lbl,
-    HW_2_SPEC_2_LBL: data.hardware.items[1].specs[1].lbl,
-    HW_2_SPEC_3_VAL: data.hardware.items[1].specs[2].val, HW_2_SPEC_3_LBL: data.hardware.items[1].specs[2].lbl,
-    HW_3_IMAGE: data.hardware.items[2].image, HW_3_NAME: data.hardware.items[2].name, HW_3_DESC: data.hardware.items[2].desc,
-    HW_3_SPEC_1_VAL: data.hardware.items[2].specs[0].val, HW_3_SPEC_1_LBL: data.hardware.items[2].specs[0].lbl,
-    HW_3_SPEC_2_LBL: data.hardware.items[2].specs[1].lbl,
-    HW_3_SPEC_3_LBL: data.hardware.items[2].specs[2].lbl,
-    HW_4_IMAGE: data.hardware.items[3].image, HW_4_NAME: data.hardware.items[3].name, HW_4_DESC: data.hardware.items[3].desc,
-    HW_4_SPEC_1_VAL: data.hardware.items[3].specs[0].val, HW_4_SPEC_1_LBL: data.hardware.items[3].specs[0].lbl,
-    HW_4_SPEC_2_VAL: data.hardware.items[3].specs[1].val, HW_4_SPEC_2_LBL: data.hardware.items[3].specs[1].lbl,
-    HW_4_SPEC_3_VAL: data.hardware.items[3].specs[2].val, HW_4_SPEC_3_LBL: data.hardware.items[3].specs[2].lbl,
-    HW_5_IMAGE: data.hardware.items[4].image, HW_5_NAME: data.hardware.items[4].name, HW_5_DESC: data.hardware.items[4].desc,
-    HW_5_SPEC_1_VAL: data.hardware.items[4].specs[0].val, HW_5_SPEC_1_LBL: data.hardware.items[4].specs[0].lbl,
-    HW_5_SPEC_2_LBL: data.hardware.items[4].specs[1].lbl,
-    HW_5_SPEC_3_LBL: data.hardware.items[4].specs[2].lbl,
-
-    // Pricing
-    PRICING_LABEL:         data.pricing.label,
-    PRICING_HEADING:       data.pricing.heading,
-    PRICING_SUBTEXT:       data.pricing.subtext,
-    PRICING_INCLUDES_LABEL: data.pricing.includesLabel,
-    PRICING_INCLUDE_1:     data.pricing.includes[0],
-    PRICING_INCLUDE_2:     data.pricing.includes[1],
-    PRICING_INCLUDE_3:     data.pricing.includes[2],
-    PRICING_INCLUDE_4:     data.pricing.includes[3],
-    PLAN_1_NAME: data.pricing.plans[0].name, PLAN_1_PRICE: data.pricing.plans[0].price, PLAN_1_PERIOD: data.pricing.plans[0].period,
-    PLAN_1_TAGLINE: data.pricing.plans[0].tagline, PLAN_1_CTA: data.pricing.plans[0].cta,
-    PLAN_1_FEATURE_1: data.pricing.plans[0].features[0], PLAN_1_FEATURE_2: data.pricing.plans[0].features[1],
-    PLAN_1_FEATURE_3: data.pricing.plans[0].features[2], PLAN_1_FEATURE_4: data.pricing.plans[0].features[3],
-    PLAN_1_FEATURE_5: data.pricing.plans[0].features[4],
-    PLAN_2_NAME: data.pricing.plans[1].name, PLAN_2_PRICE: data.pricing.plans[1].price, PLAN_2_PERIOD: data.pricing.plans[1].period,
-    PLAN_2_TAGLINE: data.pricing.plans[1].tagline, PLAN_2_CTA: data.pricing.plans[1].cta,
-    PLAN_2_FEATURE_1: data.pricing.plans[1].features[0], PLAN_2_FEATURE_2: data.pricing.plans[1].features[1],
-    PLAN_2_FEATURE_3: data.pricing.plans[1].features[2], PLAN_2_FEATURE_4: data.pricing.plans[1].features[3],
-    PLAN_2_FEATURE_5: data.pricing.plans[1].features[4],
-
-    // FAQ
-    FAQ_HEADING:   data.faq.heading,
-    FAQ_SUBTEXT:   data.faq.subtext,
-    FAQ_CTA_LABEL: data.faq.ctaLabel,
-    FAQ_CTA_HREF:  data.faq.ctaHref,
-    FAQ_Q1: data.faq.items[0].q, FAQ_A1: data.faq.items[0].a,
-    FAQ_Q2: data.faq.items[1].q, FAQ_A2: data.faq.items[1].a,
-    FAQ_Q3: data.faq.items[2].q, FAQ_A3: data.faq.items[2].a,
-    FAQ_Q4: data.faq.items[3].q, FAQ_A4: data.faq.items[3].a,
-    FAQ_Q5: data.faq.items[4].q, FAQ_A5: data.faq.items[4].a,
-    FAQ_Q6: data.faq.items[5].q, FAQ_A6: data.faq.items[5].a,
-
-    // CTA
-    CTA_HEADING: data.cta.heading,
-    CTA_SUBTEXT: data.cta.subtext,
-    CTA_LABEL:   data.cta.label,
-    CTA_HREF:    data.cta.href,
-
-    // Footer
-    FOOTER_LOGO:      data.footer.logo,
-    FOOTER_PHONE:     data.footer.phone,
-    FOOTER_EMAIL:     data.footer.email,
-    FOOTER_ADDRESS:   data.footer.address,
-    FOOTER_FACEBOOK:  data.footer.socials.facebook,
-    FOOTER_INSTAGRAM: data.footer.socials.instagram,
-    FOOTER_LINKEDIN:  data.footer.socials.linkedin,
-    FOOTER_YOUTUBE:   data.footer.socials.youtube,
-    FOOTER_COPYRIGHT: data.footer.copyright,
-    FOOTER_COL1_TITLE: data.footer.columns[0].title,
-    FOOTER_COL1_L1: data.footer.columns[0].links[0].label, FOOTER_COL1_L1_HREF: data.footer.columns[0].links[0].href,
-    FOOTER_COL1_L2: data.footer.columns[0].links[1].label, FOOTER_COL1_L2_HREF: data.footer.columns[0].links[1].href,
-    FOOTER_COL1_L3: data.footer.columns[0].links[2].label, FOOTER_COL1_L3_HREF: data.footer.columns[0].links[2].href,
-    FOOTER_COL1_L4: data.footer.columns[0].links[3].label, FOOTER_COL1_L4_HREF: data.footer.columns[0].links[3].href,
-    FOOTER_COL1_L5: data.footer.columns[0].links[4].label, FOOTER_COL1_L5_HREF: data.footer.columns[0].links[4].href,
-    FOOTER_COL1_L6: data.footer.columns[0].links[5].label, FOOTER_COL1_L6_HREF: data.footer.columns[0].links[5].href,
-    FOOTER_COL2_TITLE: data.footer.columns[1].title,
-    FOOTER_COL2_L1: data.footer.columns[1].links[0].label, FOOTER_COL2_L1_HREF: data.footer.columns[1].links[0].href,
-    FOOTER_COL2_L2: data.footer.columns[1].links[1].label, FOOTER_COL2_L2_HREF: data.footer.columns[1].links[1].href,
-    FOOTER_COL3_TITLE: data.footer.columns[2].title,
-    FOOTER_COL3_L1: data.footer.columns[2].links[0].label, FOOTER_COL3_L1_HREF: data.footer.columns[2].links[0].href,
-    FOOTER_COL3_L2: data.footer.columns[2].links[1].label, FOOTER_COL3_L2_HREF: data.footer.columns[2].links[1].href,
-  };
-
-  // ── 3. Swap all {{TOKEN}} in the document body ───────────────
-  document.body.innerHTML = document.body.innerHTML.replace(
-    /\{\{([A-Z0-9_]+)\}\}/g,
-    (_, key) => tokens[key] ?? ''
-  );
-
-  // ── 4. Set images (not swappable via innerHTML replace) ──────
-  document.getElementById('hero-bg').style.backgroundImage = `url('${data.hero.bgImage}')`;
-  document.getElementById('video-wrap').style.backgroundImage = `url('${data.how.videoImage}')`;
-  document.getElementById('cta-bg').style.backgroundImage = `url('${data.cta.bgImage}')`;
-  document.getElementById('video-wrap').onclick = () => window.open(data.how.videoHref, '_blank');
-  document.getElementById('plan-1-cta').onclick = () => location.href = data.pricing.plans[0].ctaHref;
-  document.getElementById('plan-2-cta').onclick = () => location.href = data.pricing.plans[1].ctaHref;
-  document.title = data.pageTitle;
-
-  // USP card backgrounds + hover animation
-  const uspCfg = [
-    { id:'usp-a', i:0, lTop:438, lHover:371 },
-    { id:'usp-b', i:1, lTop:198, lHover:110 },
-    { id:'usp-c', i:2, lTop:196, lHover:108 },
-    { id:'usp-d', i:3, lTop:198, lHover:142 },
-    { id:'usp-e', i:4, lTop:198, lHover:142 },
-  ];
-  uspCfg.forEach(({ id, i, lTop, lHover }) => {
-    const card  = document.getElementById(id);
-    const c     = data.why.cards[i];
-    card.querySelector('.usp-bg').style.backgroundImage      = `url('${c.bgImage}')`;
-    card.querySelector('.usp-grad-default').style.background = c.gradDefault;
-    card.querySelector('.usp-grad-hover').style.background   = c.gradHover;
-    const label = card.querySelector('.usp-label');
-    const desc  = card.querySelector('.usp-desc');
-    label.style.top = lTop + 'px';
-    desc.style.top  = (c.descTop || lTop - 30) + 'px';
-    card.addEventListener('mouseenter', () => label.style.top = lHover + 'px');
-    card.addEventListener('mouseleave', () => label.style.top = lTop + 'px');
+/* ── DECO PARALLAX on mouse ── */
+document.addEventListener('mousemove', e=>{
+  const cx = (e.clientX/window.innerWidth-.5)*18;
+  const cy = (e.clientY/window.innerHeight-.5)*18;
+  document.querySelectorAll('.deco').forEach((d,i)=>{
+    const f=(i%3+1)*.6;
+    d.style.transform = `translate(${cx*f}px,${cy*f}px) rotate(${cx*.4}deg)`;
   });
+});
 
-  // Ticker — duplicate for seamless loop
-  const track = document.getElementById('ticker-track');
-  const logos = [...data.ticker, ...data.ticker, ...data.ticker, ...data.ticker];
-  track.innerHTML = logos.map(l =>
-    `<img class="ticker-logo" src="${l.image}" alt="${l.name}">`
-  ).join('');
-
-  // Nav links
-  document.getElementById('nav-links').innerHTML = data.nav.links
-    .map(l => `<li><a href="${l.href}">${l.label}</a></li>`).join('');
-
-  // ── 5. Scroll reveal ─────────────────────────────────────────
-  const obs = new IntersectionObserver(entries =>
-    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
-    { threshold: 0.07, rootMargin: '0px 0px -20px 0px' }
-  );
-  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
-
-  // Nav darkens on scroll
-  const nav = document.getElementById('nav');
-  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 60));
-
-  // FAQ toggle
-  window.toggleFaq = i => {
-    document.querySelectorAll('#fa-items .fa-item').forEach((item, idx) => {
-      if (idx === i) item.classList.toggle('open'); else item.classList.remove('open');
-    });
-  };
-})();
+/* ── NAV PILL ANIMATION ── */
+document.querySelectorAll('.nav-links a').forEach(a=>{
+  a.addEventListener('click', function(e){
+    document.querySelectorAll('.nav-links a').forEach(x=>x.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
 </script>
-
 </body>
 </html>
